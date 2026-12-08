@@ -358,3 +358,27 @@ function renderUpg(keepInput){
   document.getElementById('u-wheel').style.background=`conic-gradient(#eab308 0% ${ch}%, #151924 ${ch}% 100%)`;
   document.getElementById('ubtn').disabled=!(ch>0)||sp||uAdd>bal;
   document.getElementById('u-my').innerHTML=inv.length?inv.map((it,i)=>`<div class="mini-card ${uFrom===i?'active':''}" style="border-color:${uFrom===i?'#eab308':col[it.r]}" onclick="if(!sp){uFrom=(uFrom===i?null:${i});uAdd=0;renderUpg()}"><img src="${it.i}"><div class="mini-name">${it.n}</div><div style="font-size:8px;color:#eab308">${it.p} 🪙</div></div>`).join(''):'<div style="font-size:9px;color:#64748b;grid-column:1/3;text-align:center;padding:12px">Пусто</div>';
+  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(!f||it.p>f.p)?`<div class="mini-card ${uTo===i?'active':''}" style="border-color:${uTo===i?'#eab308':col[it.r]}" onclick="if(!sp){uTo=${i};uAdd=0;renderUpg()}"><img src="${it.i}"><div class="mini-name">${it.n}</div><div style="font-size:8px;color:#4ade80">${it.p} 🪙</div></div>`:'').join('');
+}
+function doUpgrade(){
+  const f=uFrom!==null&&inv[uFrom]?inv[uFrom]:null,t=uTo!==null?S[uTo]:null;
+  const v=(f?f.p:0)+uAdd;if(!t||v<=0||t.p<=v||sp||uAdd>bal)return;
+  sp=true;bal-=uAdd;save();
+  const ch=Math.min(90,Math.max(1,+((v/t.p)*90).toFixed(2)));
+  const roll=Math.random()*100,win=roll<=ch,deg=(roll/100)*360;
+  const ring=document.getElementById('u-ring');
+  ring.style.transition='none';ring.style.transform='rotate(0deg)';
+  setTimeout(()=>{ring.style.transition='transform 6s cubic-bezier(.08,.88,.18,1)';ring.style.transform=`rotate(${2520+deg}deg)`},40);
+  setTimeout(()=>{
+    if(f)inv.splice(uFrom,1);
+    uFrom=null;uAdd=0;sp=false;save();
+    const st=document.getElementById('ustatus'),pr=document.getElementById('uchance'),btn=document.getElementById('ubtn');
+    if(win){inv.unshift({...t});save();pr.innerText='ПОБЕДА';pr.style.color='#4ade80';st.innerText='скин в инвентаре!';st.style.color='#4ade80';btn.innerText='⚡ УСПЕШНО!';btn.style.background='#22c55e';btn.style.color='#fff';}
+    else{pr.innerText='ФЕЙЛ';pr.style.color='#ef4444';st.innerText='не повезло';st.style.color='#ef4444';btn.innerText='💥 НЕ ПОВЕЗЛО';btn.style.background='#ef4444';btn.style.color='#fff';}
+    setTimeout(()=>{pr.style.color='#eab308';st.style.color='#94a3b8';btn.innerText='⚡ ПРОКАЧАТЬ';btn.style.background='linear-gradient(180deg,#eab308,#ca8a04)';btn.style.color='#111';renderUpg();},2200);
+  },6100);
+}
+rc();rt();save();initLive();
+</script>
+</body>
+</html>
