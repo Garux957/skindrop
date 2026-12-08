@@ -138,3 +138,88 @@ rc();rt();save();
 </div>
 
 <div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
+<script>
+const B=['https:/','cdn.jsdelivr.net','gh','ByMykel','counter-strike-image-tracker@main','static','panorama','images','econ','default_generated',''].join('/');
+const S=[
+{n:'P250 | Песчаная буря',p:25,r:'blue',i:B+'weapon_p250_so_sand_light_png.png'},
+{n:'Glock-18 | Жернов',p:45,r:'blue',i:B+'weapon_glock_am_nuclear_pattern1_glock_light_png.png'},
+{n:'SSG 08 | Бездна',p:90,r:'blue',i:B+'weapon_ssg08_aq_leviathan_light_png.png'},
+{n:'AK-47 | Элитное',p:160,r:'purple',i:B+'weapon_ak47_cu_ak47_courage_alt_light_png.png'},
+{n:'AK-47 | Красная линия',p:420,r:'pink',i:B+'weapon_ak47_cu_fireserpent_ak47_bravo_light_png.png'},
+{n:'M4A4 | Неонуар',p:750,r:'red',i:B+'weapon_m4a1_cu_m4a4_neo_noir_light_png.png'},
+{n:'AWP | Азимов',p:1650,r:'red',i:B+'weapon_awp_cu_awp_asimov_light_png.png'},
+{n:'★ Бабочка | Градиент',p:4500,r:'gold',i:B+'weapon_knife_butterfly_aa_fade_light_png.png'},
+{n:'★ Керамбит | Волны',p:7000,r:'gold',i:B+'weapon_knife_karambit_am_emerald_marbleized_light_png.png'}
+];
+const C=[
+{n:'Бомж-кейс',e:'📦',p:50,d:[[0,55],[1,30],[2,11],[3,3.5],[7,.5]]},
+{n:'Стартовый',e:'🧰',p:120,d:[[1,45],[2,30],[3,17],[5,6.5],[7,1.5]]},
+{n:'Калаш-бокс',e:'🔥',p:250,d:[[2,40],[3,35],[4,17],[5,6],[8,2]]},
+{n:'Снайперский',e:'🎯',p:400,d:[[2,38],[4,34],[5,18],[6,8],[8,2]]},
+{n:'Тайное',e:'🧨',p:750,d:[[4,42],[5,28],[6,25],[7,5]]},
+{n:'Мажор',e:'💎',p:1500,d:[[5,45],[6,35],[7,13],[8,7]]},
+{n:'Ножевой',e:'🗡️',p:3000,d:[[6,60],[7,25],[8,15]]},
+{n:'Олигарх',e:'👑',p:5000,d:[[6,40],[7,35],[8,25]]}
+];
+let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd2_d')||0);
+let bal=localStorage.getItem('sd2_b')!==null&&!isNaN(+localStorage.getItem('sd2_b'))?+localStorage.getItem('sd2_b'):500;
+let inv=JSON.parse(localStorage.getItem('sd2_i')||'[]');
+const col={blue:'#4b69ff',purple:'#8847ff',pink:'#d32ce6',red:'#eb4b4b',gold:'#ffd700'};
+
+function tab(t){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nbtn').forEach(e=>e.classList.remove('active'));
+  document.getElementById('p-'+t).classList.add('active');
+  document.getElementById('n-'+t).classList.add('active');
+  if(t==='upg')renderUpg();
+}
+function sel(i){if(!sp){cur=i;rc();rt()}}
+function rc(){
+  document.getElementById('cgrid').innerHTML=C.map((c,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="sel(${i})"><div style="font-size:24px">${c.e}</div><div style="font-size:11px;font-weight:800">${c.n}</div><div style="font-size:11px;font-weight:800;color:#4ade80">${c.p} ₽</div></div>`).join('');
+  const b=document.getElementById('obtn');b.innerText=`Открыть «${C[cur].n}» (${C[cur].p} ₽)`;b.disabled=sp||bal<C[cur].p;
+}
+function save(){
+  localStorage.setItem('sd2_b',bal);localStorage.setItem('sd2_i',JSON.stringify(inv));
+  document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;
+  rc();ri();ud();renderUpg();
+}
+function rnd(){let r=Math.random()*100,s=0;for(let x of C[cur].d){s+=x[1];if(r<=s)return S[x[0]]}return S[C[cur].d[0][0]]}
+function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.r}"><img src="${it.i}"><div class="item-name">${it.n}</div></div>`}t.innerHTML=h}
+function spin(){
+  const p=C[cur].p;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);
+  const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*102)-(ww/2)+51+(Math.random()*36-18);
+  setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);
+  setTimeout(()=>{inv.unshift(w);sp=false;save();smod(w,'ВЫПАЛО!')},4150);
+}
+function smod(it,title){document.getElementById('wtitle').innerText=title;document.getElementById('wimg').src=it.i;document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} ₽`;document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wmod').classList.add('show')}
+function cmod(){document.getElementById('wmod').classList.remove('show')}
+function sell(i){bal+=inv[i].p;inv.splice(i,1);if(uFrom===i)uFrom=null;save()}
+function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.p,0);inv=[];uFrom=null;save()}}
+function toUpg(i){uFrom=i;uTo=null;tab('upg')}
+function tap(){bal+=5;save()}
+function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd2_d',ld);bal+=300;save()}}
+function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 ₽';b.disabled=false}}
+function ri(){
+  document.getElementById('inv').innerHTML=inv.length?inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><div class="iacts"><button class="bsell" onclick="sell(${i})">+${it.p} ₽</button><button class="bupg" onclick="toUpg(${i})">⚡ Ап</button></div></div>`).join(''):'<div style="color:#94a3b8;font-size:12px;grid-column:1/3;text-align:center;padding:30px">Инвентарь пуст — открой кейс!</div>';
+}
+function renderUpg(){
+  const f=uFrom!==null&&inv[uFrom]?inv[uFrom]:null,t=uTo!==null?S[uTo]:null;
+  document.getElementById('u-from').innerHTML=f?`<img src="${f.i}"><div class="iname">${f.n}</div><div style="font-size:10px;color:#4ade80">${f.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">1. Выбери свой скин</span>';
+  document.getElementById('u-to').innerHTML=t?`<img src="${t.i}"><div class="iname">${t.n}</div><div style="font-size:10px;color:#c084fc">${t.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">2. Выбери цель</span>';
+  let ch=0;if(f&&t&&t.p>f.p)ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
+  document.getElementById('uchance').innerText=ch+'%';
+  document.getElementById('ubtn').disabled=!(ch>0);
+  document.getElementById('u-my').innerHTML=inv.map((it,i)=>`<div class="ccard ${uFrom===i?'active':''}" onclick="uFrom=${i};uTo=null;renderUpg()"><img src="${it.i}" style="width:60px;height:44px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#4ade80">${it.p} ₽</div></div>`).join('');
+  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(!f||it.p>f.p)?`<div class="ccard ${uTo===i?'active':''}" onclick="uTo=${i};renderUpg()"><img src="${it.i}" style="width:60px;height:44px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#c084fc">${it.p} ₽</div></div>`:'').join('');
+}
+function doUpgrade(){
+  const f=inv[uFrom],t=S[uTo];if(!f||!t)return;
+  const ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
+  inv.splice(uFrom,1);uFrom=null;
+  if(Math.random()*100<=ch){inv.unshift(t);save();smod(t,'⚡ УСПЕШНЫЙ АПГРЕЙД!')}
+  else{save();alert('💥 Не повезло! Скин сгорел.')}
+}
+rc();rt();save();
+</script>
+</body>
+</html>
