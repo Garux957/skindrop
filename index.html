@@ -110,7 +110,10 @@ body{background:radial-gradient(circle at 50% 0%,#1c2230 0%,#0b0d12 75%);color:#
 .cb-go{position:relative;overflow:hidden;text-transform:uppercase;font-weight:900!important;letter-spacing:1px!important}
 .cb-go::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shineBtn 2.5s infinite}
 @keyframes shineBtn{100%{left:200%}}
-
+.cb-stage{grid-template-columns:minmax(0,1fr) 186px minmax(0,1fr)!important}
+.cb-slot{min-width:0!important;overflow:hidden!important}
+.cb-slot div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  
 </style>
   
   </head>
