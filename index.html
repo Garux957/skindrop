@@ -145,3 +145,96 @@ function doUpgrade(){
   }});
 }
 save();
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SKINDROP CS2</title>
+<script src="https://cloudflare.com"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;user-select:none}
+body{background:radial-gradient(circle at 50% 0%,#18233c,#080c14 75%);color:#f1f5f9;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0d1424;border-bottom:1px solid #1e293b}
+.logo{font-size:15px;font-weight:900;letter-spacing:1px;color:#38bdf8}
+.bal{font-size:13px;font-weight:800;color:#fbbf24;background:#1e293b;padding:4px 10px;border-radius:8px}
+.live{display:flex;gap:5px;overflow:hidden;background:#070a12;padding:5px 8px;border-bottom:1px solid #1e293b;min-height:42px}
+.lcard{display:flex;align-items:center;gap:5px;background:#131c2e;border:1px solid #1e293b;border-radius:7px;padding:3px 7px;min-width:125px;flex-shrink:0}
+.lcard.gold{border-color:#ffd700;background:#261f0a}
+.lcard svg{width:32px;height:20px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 10px;background:#0d1424}
+.nbtn{background:#162035;border:none;color:#94a3b8;padding:8px 2px;border-radius:8px;font-size:11px;font-weight:700}
+.nbtn.active{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}
+.page{flex:1;overflow-y:auto;padding:10px;display:none;flex-direction:column;gap:10px}
+.page.active{display:flex}
+.stage{background:radial-gradient(ellipse at 50% 45%,#1d3557,#0d1424 75%);border:1px solid #1e293b;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.case-art{width:116px;height:82px;will-change:transform;animation:flt 2.6s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translate3d(0,-4px,0)}50%{transform:translate3d(0,5px,0)}}
+.rwrap{position:relative;width:100%;height:96px;background:#070b14;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
+.ptr{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fbbf24;transform:translateX(-50%);z-index:5;box-shadow:0 0 10px #fbbf24}
+.track{display:flex;height:100%;align-items:center;will-change:transform;transform:translate3d(0,0,0)}
+.item{min-width:90px;height:82px;margin:0 3px;background:#131c2e;border-radius:9px;border-bottom:3px solid #64748b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px;flex-shrink:0}
+.item svg{width:66px;height:40px}
+.r-blue{border-color:#3b82f6}.r-purple{border-color:#a855f7}.r-pink{border-color:#ec4899}.r-red{border-color:#ef4444}.r-gold{border-color:#eab308;background:#1f1a0a}
+.bopen{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-size:14px;font-weight:800}
+.bopen:disabled{opacity:.4}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bearn{background:#182236;border:1px solid #263552;color:#fff;padding:9px;border-radius:9px;font-size:12px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.card{background:#131c2e;border:1px solid #1e293b;border-bottom-width:3px;border-radius:9px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.card.sel{border-color:#fbbf24;background:#241f0e}
+.card svg{width:70px;height:42px}
+.upg-top{display:grid;grid-template-columns:1fr 116px 1fr;align-items:center;gap:6px;background:#101726;border-radius:12px;padding:8px}
+.wheel-box{position:relative;width:110px;height:110px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.wheel-bg{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#22c55e 0deg,#1e293b 0deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#fff 0)}
+.ring-wrap{position:absolute;inset:-4px;will-change:transform}
+.ring-ptr{position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #fbbf24}
+.mults{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mbtn{background:#1e293b;border:none;color:#cbd5e1;padding:6px 0;border-radius:6px;font-size:10px;font-weight:700}
+.upg-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.col-box{background:#0d1424;border:1px solid #1e293b;border-radius:9px;padding:5px;overflow-y:auto;max-height:240px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="top"><div class="logo">SKINDROP CS2</div><div class="bal">🪙 <span id="bal">10000</span></div></div>
+<div class="live" id="live"></div>
+<div class="nav">
+  <button class="nbtn active" id="n-spin" onclick="tab('spin')">📦 Кейс</button>
+  <button class="nbtn" id="n-cases" onclick="tab('cases')">🗂 Кейсы</button>
+  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Скины (<span id="inv-c">0</span>)</button>
+  <button class="nbtn" id="n-upg" onclick="tab('upg')">⚡ Апгрейд</button>
+</div>
+<div class="page active" id="p-spin">
+  <div class="stage"><div id="cur-title" style="font-size:15px;font-weight:900;margin-bottom:4px">Бомж-кейс</div><div id="cur-art" class="case-art"></div></div>
+  <div class="rwrap"><div class="ptr"></div><div class="track" id="track"></div></div>
+  <button class="bopen" id="obtn" onclick="spinCase()">Открыть за 50 🪙</button>
+  <div class="erow"><button class="bearn" onclick="addBal(50)">🪙 Клик +50</button><button class="bearn" onclick="addBal(500)">🎁 Бонус +500</button></div>
+  <div class="grid3" id="cdrops"></div>
+</div>
+<div class="page" id="p-cases"><div class="grid2" id="all-cases"></div></div>
+<div class="page" id="p-inv"><button class="bearn" onclick="sellAll()">Продать всё</button><div class="grid3" id="inv-grid"></div></div>
+<div class="page" id="p-upg">
+  <div class="upg-top">
+    <div id="u-from" style="text-align:center;font-size:10px">Свой скин</div>
+    <div class="wheel-box"><div class="wheel-bg" id="u-wheel"></div><div class="ring-wrap" id="u-ring"><div class="ring-ptr"></div></div><div style="text-align:center;z-index:2"><div id="u-pct" style="font-size:15px;font-weight:900;color:#eab308">0%</div><div id="ustatus" style="font-size:8px;color:#94a3b8">ШАНС</div></div></div>
+    <div id="u-to" style="text-align:center;font-size:10px">Цель</div>
+  </div>
+  <div style="font-size:11px;display:flex;justify-content:space-between"><span>Доплата: <b id="u-add-val">0</b> 🪙</span><input type="range" id="u-slider" min="0" max="1000" value="0" oninput="uAdd=+this.value;renderUpg()"></div>
+  <div class="mults"><button class="mbtn" onclick="pickM(1.5)">x1.5</button><button class="mbtn" onclick="pickM(2)">x2</button><button class="mbtn" onclick="pickM(3)">x3</button><button class="mbtn" onclick="pickP(50)">50%</button><button class="mbtn" onclick="pickP(65)">65%</button><button class="mbtn" onclick="pickP(80)">80%</button></div>
+  <button class="bopen" id="ubtn" onclick="doUpgrade()">⚡ ПРОКАЧАТЬ</button>
+  <div class="upg-cols"><div class="col-box"><div class="grid2" id="u-my"></div></div><div class="col-box"><div class="grid2" id="u-targets"></div></div></div>
+</div>
+<script>
+const gun=(t,c1,c2)=>t==='knife'?`<svg viewBox="0 0 120 60"><path d="M12 36 Q28 32 45 35 L48 28 L108 18 Q95 36 52 40 L44 43 Q25 45 12 36Z" fill="${c1}" stroke="${c2}" stroke-width="2"/><rect x="14" y="34" width="26" height="7" rx="3" fill="#0f172a"/></svg>`:t==='pistol'?`<svg viewBox="0 0 120 60"><path d="M32 18 H88 V30 H54 L48 48 H34 L38 30 H32Z" fill="${c1}" stroke="${c2}" stroke-width="2"/></svg>`:`<svg viewBox="0 0 120 60"><path d="M11 35 L32 25 H84 L107 27 V32 H80 L74 45 H64 L66 33 H48 L43 44 H33 L36 35 H11Z" fill="${c1}" stroke="${c2}" stroke-width="2"/></svg>`;
+const box=(c1,c2)=>`<svg viewBox="0 0 140 100"><polygon points="20,32 70,14 120,32 70,50" fill="${c1}"/><polygon points="20,32 70,50 70,88 20,70" fill="${c2}"/><polygon points="120,32 70,50 70,88 120,70" fill="#090d16" fill-opacity=".6"/><rect x="64" y="44" width="12" height="14" rx="2" fill="#fbbf24"/></svg>`;
+const S=[{id:1,n:'P250 | Буря',p:20,r:'blue',w:45,t:'pistol',c1:'#d6b88d',c2:'#92400e'},{id:2,n:'Glock | Жернов',p:45,r:'blue',w:35,t:'pistol',c1:'#475569',c2:'#38bdf8'},{id:3,n:'USP | Извилины',p:95,r:'purple',w:20,t:'pistol',c1:'#7e22ce',c2:'#f472b6'},{id:4,n:'AK-47 | Красная линия',p:520,r:'pink',w:10,t:'rifle',c1:'#1e293b',c2:'#ef4444'},{id:5,n:'M4A1-S | Поток',p:1450,r:'red',w:5,t:'rifle',c1:'#f8fafc',c2:'#38bdf8'},{id:6,n:'★ Керамбит | Волны',p:11500,r:'gold',w:1.5,t:'knife',c1:'#312e81',c2:'#ec4899'},{id:7,n:'AWP | Драгон Лор',p:28000,r:'gold',w:0.5,t:'rifle',c1:'#eab308',c2:'#dc2626'}];
+const CASES=[{id:0,n:'Бомж-кейс',p:50,c1:'#475569',c2:'#1e293b',it:[1,2,3,4]},{id:1,n:'Элитный арсенал',p:600,c1:'#a855f7',c2:'#581c87',it:[3,4,5,6]},{id:2,n:'Ножевой VIP',p:4500,c1:'#eab308',c2:'#854d0e',it:[4,5,6,7]}];
+let bal=+(localStorage.getItem('sd_bal')||10000),inv=JSON.parse(localStorage.getItem('sd_inv')||'[]'),curCase=0,sp=false,uFrom=null,uTo=null,uAdd=0;
+function save(){localStorage.setItem('sd_bal',bal);localStorage.setItem('sd_inv',JSON.stringify(inv));document.getElementById('bal').innerText=Math.floor(bal);document.getElementById('inv-c').innerText=inv.length;}
+const roll=p=>{let t=p.reduce((a,b)=>a+b.w,0),r=Math.random()*t;for(const s of p)if((r-=s.w)<=0)return s;return p[0];};
+const cvs=document.getElementById('fx'),ctx=cvs.getContext('2d');let pts=[];
+const rsz=()=>{cvs.width=innerWidth;cvs.height=innerHeight;};addEventListener('resize',rsz);rsz();
+function burst(c='#fbbf24'){for(let i=0;i<45;i++){let a=Math.random()*6.28,v=2+Math.random()*6;pts.push({x:cvs.width/2,y:cvs.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c});}}
