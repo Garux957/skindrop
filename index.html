@@ -111,7 +111,8 @@ let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd4_d')||0);
 let bal=localStorage.getItem('sd4_b')!==null&&!isNaN(+localStorage.getItem('sd4_b'))?+localStorage.getItem('sd4_b'):500;
 let inv=JSON.parse(localStorage.getItem('sd4_i')||'[]');
 
-fetch('https://github.io').then(r=>r.json()).then(data=>{
+fetch(['https:/','cdn.jsdelivr.net','gh','ByMykel','CSGO-API@main','public','api','en','skins.json'].join('/')).then(r=>r.json()).then(data=>{
+  
   S.forEach(s=>{
     const f=data.find(x=>x.name&&x.name.includes(s.k));
     if(f&&f.image){s.i=f.image;inv.forEach(it=>{if(it.n===s.n)it.i=f.image});}
