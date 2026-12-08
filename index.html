@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SkinDrop Simulator</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #12141c; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
+    .header { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #1c1f2b; padding: 12px 16px; border-radius: 14px; margin-bottom: 20px; }
+    .balance { font-size: 18px; font-weight: bold; color: #4ade80; }
+    .case-title { font-size: 22px; font-weight: 800; margin-bottom: 14px; text-align: center; }
+    .roulette-wrap { position: relative; width: 100%; max-width: 400px; height: 130px; background: #1c1f2b; border-radius: 16px; overflow: hidden; border: 2px solid #2e3346; margin-bottom: 20px; }
+    .pointer { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 3px; height: 100%; background: #facc15; z-index: 10; box-shadow: 0 0 10px #facc15; }
+    .track { display: flex; height: 100%; align-items: center; will-change: transform; }
+    .item { min-width: 110px; height: 110px; margin: 0 4px; background: #252938; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; text-align: center; border-bottom: 4px solid #3b82f6; }
+    .item.purple { border-color: #a855f7; }
+    .item.pink { border-color: #ec4899; }
+    .item.red { border-color: #ef4444; }
+    .item.gold { border-color: #eab308; background: linear-gradient(180deg, #252938 0%, #423515 100%); }
+    .item-icon { font-size: 34px; margin-bottom: 6px; }
+    .item-name { font-size: 11px; font-weight: 600; line-height: 1.2; }
+    .btn { width: 100%; max-width: 400px; padding: 16px; border: none; border-radius: 14px; font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.2s; margin-bottom: 10px; }
+    .btn-open { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-open:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-free { background: #252938; color: #94a3b8; font-size: 14px; padding: 12px; }
+    .inv-title { width: 100%; max-width: 400px; font-size: 16px; font-weight: 700; margin: 16px 0 10px; color: #94a3b8; }
+    .inventory { width: 100%; max-width: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .inv-card { background: #1c1f2b; padding: 10px 6px; border-radius: 10px; text-align: center; border-bottom: 3px solid #3b82f6; }
+    .inv-card button { margin-top: 6px; background: #2e3346; border: none; color: #4ade80; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div id="username">Игрок</div>
+    <div class="balance"><span id="bal">1000</span> 🪙</div>
+  </div>
+
+  <div class="case-title">📦 Стартовый Кейс</div>
+
+  <div class="roulette-wrap">
+    <div class="pointer"></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <button class="btn btn-open" id="openBtn" onclick="spin()">Открыть за 200 🪙</button>
+  <button class="btn btn-free" onclick="addFreeCoins()">+ Пополнить 500 🪙 (бесплатно)</button>
+
+  <div class="inv-title">🎒 Твой инвентарь (нажми чтобы продать):</div>
+  <div class="inventory" id="inventory"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.initDataUnsafe?.user?.first_name) {
+      document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+    }
+
+    const items = [
+      { name: 'P250 | Песчаная буря', price: 60, rarity: 'blue', chance: 45, icon: '🔫' },
+      { name: 'MP9 | Утечка', price: 110, rarity: 'blue', chance: 30, icon: '🔫' },
+      { name: 'AK-47 | Элитное снаряжение', price: 250, rarity: 'purple', chance: 15, icon: '💥' },
+      { name: 'AWP | Азимов', price: 850, rarity: 'red', chance: 7, icon: '🎯' },
+      { name: '★ Керамбит | Градиент', price: 5000, rarity: 'gold', chance: 3, icon: '🗡️' }
+    ];
+
+    let balance = Number(localStorage.getItem('sd_bal')) || 1000;
+    let inv = JSON.parse(localStorage.getItem('sd_inv') || '[]');
+    let isSpinning = false;
+
+    function save() {
+      localStorage.setItem('sd_bal', balance);
+      localStorage.setItem('sd_inv', JSON.stringify(inv));
+      document.getElementById('bal').innerText = balance;
+      renderInv();
+    }
+
+    function getRandomItem() {
+      let r = Math.random() * 100;
+      let sum = 0;
+      for (let item of items) {
+        sum += item.chance;
+        if (r <= sum) return item;
+      }
+      return items[0];
+    }
+
+    function renderTrack(winItem) {
+      const track = document.getElementById('track');
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+      track.innerHTML = '';
+      for (let i = 0; i < 45; i++) {
+        const it = (i === 35 && winItem) ? winItem : getRandomItem();
+        track.innerHTML += `<div class="item ${it.rarity}"><div class="item-icon">${it.icon}</div><div class="item-name">${it.name}</div></div>`;
+      }
+    }
+
+    function spin() {
+      if (isSpinning || balance < 200) return;
+      isSpinning = true;
+      balance -= 200;
+      save();
+      document.getElementById('openBtn').disabled = true;
+
+      const winItem = getRandomItem();
+      renderTrack(winItem);
+
+      const track = document.getElementById('track');
+      const wrapWidth = document.querySelector('.roulette-wrap').offsetWidth;
+      const cardWidth = 118;
+      const offset = (35 * cardWidth) - (wrapWidth / 2) + (cardWidth / 2) + (Math.random() * 40 - 20);
+
+      setTimeout(() => {
+        track.style.transition = 'transform 4s cubic-bezier(0.12, 0.8, 0.2, 1)';
+        track.style.transform = `translateX(-${offset}px)`;
+      }, 50);
+
+      setTimeout(() => {
+        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        inv.unshift(winItem);
+        isSpinning = false;
+        document.getElementById('openBtn').disabled = false;
+        save();
+      }, 4150);
+    }
+
+    function sell(index) {
+      balance += inv[index].price;
+      inv.splice(index, 1);
+      save();
+    }
+
+    function addFreeCoins() {
+      balance += 500;
+      save();
+    }
+
+    function renderInv() {
+      const box = document.getElementById('inventory');
+      box.innerHTML = inv.map((it, i) => `
+        <div class="inv-card" style="border-color: ${it.rarity === 'gold' ? '#eab308' : it.rarity === 'red' ? '#ef4444' : it.rarity === 'purple' ? '#a855f7' : '#3b82f6'}">
+          <div style="font-size:24px">${it.icon}</div>
+          <div style="font-size:10px; margin:4px 0">${it.name}</div>
+          <button onclick="sell(${i})">Продать ${it.price}🪙</button>
+        </div>
+      `).join('');
+    }
+
+    renderTrack();
+    save();
+  </script>
+</body>
+</html>
