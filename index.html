@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -83,3 +83,16 @@ function rc(){document.getElementById('cgrid').innerHTML=cases.map((c,i)=>`<div 
 function save(){localStorage.setItem('sd_bal',bal);localStorage.setItem('sd_inv',JSON.stringify(inv));document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;rc();ri();ud()}
 function rnd(){const l=cases[cur].items;let r=Math.random()*100,s=0;for(let it of l){s+=it.chance;if(r<=s)return it}return l.at(0)}
 function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.rarity}"><img src="${it.img}"><div class="item-name">${it.name}</div></div>`}t.innerHTML=h}
+function spin(){const p=cases[cur].price;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*102)-(ww/2)+51+(Math.random()*36-18);setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);setTimeout(()=>{inv.unshift(w);sp=false;save();smod(w)},4150)}
+function smod(it){document.getElementById('wimg').src=it.img;document.getElementById('wname').innerText=it.name;document.getElementById('wprice').innerText=`Цена: ${it.price} ₽`;document.getElementById('mbox').style.borderColor=col[it.rarity];document.getElementById('wmod').classList.add('show')}
+function cmod(){document.getElementById('wmod').classList.remove('show')}
+function sell(i){bal+=inv.at(i).price;inv.splice(i,1);save()}
+function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.price,0);inv=[];save()}}
+function tap(){bal+=5;save()}
+function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd_daily',ld);bal+=300;save()}}
+function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 ₽';b.disabled=false}}
+function ri(){document.getElementById('inv').innerHTML=inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.rarity]}"><img src="${it.img}"><div class="iname">${it.name}</div><button onclick="sell(${i})">+${it.price} ₽</button></div>`).join('')}
+rc();rt();save();
+</script>
+</body>
+</html>
