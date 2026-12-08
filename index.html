@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SkinDrop CS2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#0d0f15;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;background:#161922;padding:10px 14px;border-bottom:1px solid #252a38}
+.bal{font-size:16px;font-weight:800;color:#4ade80;display:flex;align-items:center;gap:6px}
+.rub{background:#16a34a;color:#fff;padding:2px 6px;border-radius:6px;font-size:12px}
+.main{display:flex;flex:1;overflow:hidden}
+.left{width:34%;max-width:155px;background:#13161f;border-right:1px solid #252a38;display:flex;flex-direction:column;padding:8px}
+.ihead{display:flex;justify-content:space-between;margin-bottom:8px;font-size:11px;font-weight:800;color:#94a3b8}
+.sall{background:#222736;border:none;color:#4ade80;padding:3px 6px;border-radius:6px;font-size:10px}
+.inv{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.icard{background:#1b1f2b;padding:6px;border-radius:8px;text-align:center;border-left:3px solid #4b69ff}
+.icard img{width:56px;height:40px;object-fit:contain}
+.iname{font-size:9px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icard button{width:100%;background:#262c3d;border:none;color:#4ade80;padding:4px;border-radius:5px;font-size:10px;font-weight:800}
+.right{flex:1;display:flex;flex-direction:column;padding:10px;overflow-y:auto}
+.rwrap{position:relative;width:100%;height:110px;background:#161922;border-radius:14px;overflow:hidden;border:2px solid #252a38;margin-bottom:10px;flex-shrink:0}
+.ptr{position:absolute;top:0;left:50%;width:3px;height:100%;background:#4ade80;z-index:10}
+.track{display:flex;height:100%;align-items:center}
+.item{min-width:96px;height:94px;margin:0 3px;background:#1e222f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;border-bottom:3px solid #4b69ff}
+.item.purple{border-color:#8847ff}.item.pink{border-color:#d32ce6}.item.red{border-color:#eb4b4b}.item.gold{border-color:#ffd700;background:#2b2310}
+.item img{width:68px;height:48px;object-fit:contain;margin-bottom:3px}
+.item-name{font-size:9px;font-weight:600;line-height:1.1}
+.bopen{width:100%;padding:12px;border:none;border-radius:12px;font-size:14px;font-weight:800;background:#16a34a;color:#fff;margin-bottom:8px;flex-shrink:0}
+.bopen:disabled{opacity:.5}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;flex-shrink:0}
+.bearn{background:#161922;border:1px solid #282e3e;color:#4ade80;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:800}
+.bearn:disabled{opacity:.4;color:#94a3b8}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;padding-bottom:20px}
+.ccard{background:#161922;border:2px solid #252a38;border-radius:12px;padding:9px 5px;text-align:center}
+.ccard.active{border-color:#22c55e;background:#16241c}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.mbox{background:#161922;border:2px solid #22c55e;border-radius:18px;padding:20px;text-align:center;max-width:280px;width:100%}
+.mbox img{width:140px;height:100px;object-fit:contain;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="top"><div id="uname" style="font-weight:800">Игрок</div><div class="bal">💵 <span id="bal">500</span> <span class="rub">₽</span></div></div>
+<div class="main">
+  <div class="left"><div class="ihead"><span>🎒 (<span id="icnt">0</span>)</span><button class="sall" onclick="sellAll()">Всё</button></div><div class="inv" id="inv"></div></div>
+  <div class="right">
+    <div class="rwrap"><div class="ptr"></div><div class="track" id="track"></div></div>
+    <button class="bopen" id="obtn" onclick="spin()">Открыть</button>
+    <div class="erow"><button class="bearn" onclick="tap()">💵 Клик +5 ₽</button><button class="bearn" id="dbtn" onclick="daily()">🎁 +300 ₽</button></div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</div>
+<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
+<script>
+const B='https://steamstatic.com';
+const S={
+p250:{name:'P250 | Песчаная буря',price:25,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wK3-ENsZ2r2LI-dcwI-aV2F-lK9xL3u1sK8vJ_Bm3U26D5iuyg21vJ03Q'},
+glock:{name:'Glock-18 | Жернов',price:45,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79eJh4-Zh__LLf7un39u5MRjjeyP9tTx2wXsr0I5Y2GicNeXdg83Z1_R-FLsl-7r1sC9uJjAySZ9-n51x9p7gZ0'},
+ssg:{name:'SSG 08 | Бездна',price:90,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopamie19f0Ob3Yi5FvISJl46Emcj4OrzZglRd6dd2j6eUoI2ijgLs_ENvZ2HzctWSc1JrYQrY_lK-w-jphcW4vJ_Pz3Y3pGB8suN8F7_y'},
+akE:{name:'AK-47 | Элитное',price:160,rarity:'purple',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_1K8xO_s0cK6v5TMz3Q26D5iuyjJ1Q7y7w'},
+akR:{name:'AK-47 | Красная линия',price:420,rarity:'pink',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08-5hpKFnP7zO6_ummpD78A_3L-Srd6hjVHiqUVtMj32ddOScQ84aAvY-lPrx-rth8S8v5jOzCZ9-n511X_29F8'},
+m4N:{name:'M4A4 | Неонуар',price:750,rarity:'red',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjxszFJTwW09--n5S0m_7zO6_ummpD78A_3rmRoNqm3QHg80Q4amD2JteccQ9sYwyF_VK8xLrs0Zfv6M7ByiZ9-n51Y18yH2o'},
+awpA:{name:'AWP | Азимов',price:1650,rarity:'red',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0n_L1JaLummpD78A_07yQo96s2QXt_EM_Y2D0I9eTc1c2NF_R-1S6xL3m0ZO5v53AyXZ9-n51S72eO4I'},
+bfly:{name:'★ Бабочка | Градиент',price:4500,rarity:'gold',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf0ebcZThQ6tCvq4GGqPX4Mrjahm5Q-sJ0teXI8oThxgfkqRE6Z26nIYORcA45Y1DR_ADrx7y-18K-6M7PnCFr7nF3s3_D30vgV2nJ0l8'},
+kara:{name:'★ Керамбит | Волны',price:7000,rarity:'gold',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf2PLacDBA5ciJlY20k_jkI7fUhFRB4MRij7r--YXygED6qRBsZ2H6d4KQdQ5tY1CE-VS6wr3t18K6vZ_Ay3FjvyN24imPgVXp1n5fO9vY'}
+};
+const cases=[
+{name:'Бомж-кейс',icon:'📦',price:50,items:new Array({...S.p250,chance:55},{...S.glock,chance:30},{...S.ssg,chance:11},{...S.akE,chance:3.5},{...S.bfly,chance:.5})},
+{name:'Стартовый',icon:'🧰',price:120,items:new Array({...S.glock,chance:45},{...S.ssg,chance:30},{...S.akE,chance:17},{...S.m4N,chance:6.5},{...S.bfly,chance:1.5})},
+{name:'Калаш-бокс',icon:'🔥',price:250,items:new Array({...S.ssg,chance:40},{...S.akE,chance:35},{...S.akR,chance:17},{...S.m4N,chance:6},{...S.kara,chance:2})},
+{name:'Снайперский',icon:'🎯',price:400,items:new Array({...S.ssg,chance:38},{...S.akR,chance:34},{...S.m4N,chance:18},{...S.awpA,chance:8},{...S.kara,chance:2})},
+{name:'Тайное',icon:'🧨',price:750,items:new Array({...S.akR,chance:42},{...S.m4N,chance:28},{...S.awpA,chance:25},{...S.bfly,chance:5})},
+{name:'Мажор',icon:'💎',price:1500,items:new Array({...S.m4N,chance:45},{...S.awpA,chance:35},{...S.bfly,chance:13},{...S.kara,chance:7})},
+{name:'Ножевой',icon:'🗡️',price:3000,items:new Array({...S.awpA,chance:60},{...S.bfly,chance:25},{...S.kara,chance:15})},
+{name:'Олигарх',icon:'👑',price:5000,items:new Array({...S.awpA,chance:40},{...S.bfly,chance:35},{...S.kara,chance:25})}
+];
+let cur=0,bal=localStorage.getItem('sd_bal')!==null?Number(localStorage.getItem('sd_bal')):500,inv=JSON.parse(localStorage.getItem('sd_inv')||'null')||new Array(),ld=Number(localStorage.getItem('sd_daily')||0),sp=false;
+const col={blue:'#4b69ff',purple:'#8847ff',pink:'#d32ce6',red:'#eb4b4b',gold:'#ffd700'};
+function sel(i){if(!sp){cur=i;rc();rt()}}
+function rc(){document.getElementById('cgrid').innerHTML=cases.map((c,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="sel(${i})"><div style="font-size:24px">${c.icon}</div><div style="font-size:11px;font-weight:800">${c.name}</div><div style="font-size:11px;font-weight:800;color:#4ade80">${c.price} ₽</div></div>`).join('');const b=document.getElementById('obtn');b.innerText=`Открыть «${cases[cur].name}» (${cases[cur].price} ₽)`;b.disabled=sp||bal<cases[cur].price}
+function save(){localStorage.setItem('sd_bal',bal);localStorage.setItem('sd_inv',JSON.stringify(inv));document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;rc();ri();ud()}
+function rnd(){const l=cases[cur].items;let r=Math.random()*100,s=0;for(let it of l){s+=it.chance;if(r<=s)return it}return l.at(0)}
+function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.rarity}"><img src="${it.img}"><div class="item-name">${it.name}</div></div>`}t.innerHTML=h}
