@@ -6,48 +6,53 @@
 <title>SkinDrop CS2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#0d0f15;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body{background:#0d0f15;color:#fff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;background:#161922;padding:10px 14px;border-bottom:1px solid #252a38}
 .bal{font-size:16px;font-weight:800;color:#4ade80;display:flex;align-items:center;gap:6px}
 .rub{background:#16a34a;color:#fff;padding:2px 6px;border-radius:6px;font-size:12px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#13161f;border-bottom:1px solid #252a38;padding:6px;gap:6px}
+.nbtn{background:#1b1f2b;border:none;color:#94a3b8;font-size:12px;font-weight:800;padding:8px 0;border-radius:9px}
+.nbtn.active{background:#16a34a;color:#fff}
 .page{flex:1;overflow-y:auto;padding:12px;display:none;flex-direction:column}
 .page.active{display:flex}
 .rwrap{position:relative;width:100%;height:115px;background:#161922;border-radius:14px;overflow:hidden;border:2px solid #252a38;margin-bottom:10px;flex-shrink:0}
 .ptr{position:absolute;top:0;left:50%;width:3px;height:100%;background:#4ade80;z-index:10}
 .track{display:flex;height:100%;align-items:center}
-.item{min-width:96px;height:98px;margin:0 3px;background:#1e222f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;border-bottom:3px solid #4b69ff}
+.item{min-width:98px;height:100px;margin:0 3px;background:#1e222f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;border-bottom:3px solid #4b69ff}
 .item.purple{border-color:#8847ff}.item.pink{border-color:#d32ce6}.item.red{border-color:#eb4b4b}.item.gold{border-color:#ffd700;background:#2b2310}
-.item svg{width:72px;height:44px;margin-bottom:4px}
+.item img{width:76px;height:54px;object-fit:contain;margin-bottom:3px}
 .item-name{font-size:9px;font-weight:600;line-height:1.1}
 .bopen{width:100%;padding:12px;border:none;border-radius:12px;font-size:14px;font-weight:800;background:#16a34a;color:#fff;margin-bottom:8px;flex-shrink:0}
 .bopen:disabled{opacity:.4}
 .erow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;flex-shrink:0}
 .bearn{background:#161922;border:1px solid #282e3e;color:#4ade80;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:800}
 .bearn:disabled{opacity:.4;color:#94a3b8}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-bottom:20px}
 .ccard{background:#161922;border:2px solid #252a38;border-radius:12px;padding:10px 6px;text-align:center}
 .ccard.active{border-color:#22c55e;background:#16241c}
 .icard{background:#161922;border:1px solid #252a38;border-bottom:3px solid #4b69ff;border-radius:12px;padding:8px;text-align:center}
-.icard svg{width:85px;height:52px}
+.icard img{width:95px;height:68px;object-fit:contain}
 .iname{font-size:11px;font-weight:700;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iacts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
 .bsell{background:#222736;border:none;color:#4ade80;padding:6px 2px;border-radius:6px;font-size:10px;font-weight:800}
 .bupg{background:#2e2442;border:none;color:#c084fc;padding:6px 2px;border-radius:6px;font-size:10px;font-weight:800}
 .up-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.up-slot{background:#161922;border:2px dashed #2e3446;border-radius:14px;padding:10px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.up-slot svg{width:80px;height:50px}
+.up-slot{background:#161922;border:2px dashed #2e3446;border-radius:14px;padding:10px;text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.up-slot img{width:90px;height:64px;object-fit:contain}
 .chance-bar{background:#161922;border:1px solid #252a38;border-radius:12px;padding:10px;text-align:center;margin-bottom:10px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#161922;border-top:1px solid #252a38;padding:6px}
-.nbtn{background:none;border:none;color:#94a3b8;font-size:12px;font-weight:800;padding:8px 0;border-radius:10px}
-.nbtn.active{background:#222736;color:#4ade80}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .modal.show{display:flex}
 .mbox{background:#161922;border:2px solid #22c55e;border-radius:18px;padding:20px;text-align:center;max-width:280px;width:100%}
-.mbox svg{width:140px;height:85px;margin:10px 0}
+.mbox img{width:155px;height:110px;object-fit:contain;margin:10px 0}
 </style>
 </head>
 <body>
 <div class="top"><div style="font-weight:800">SkinDrop CS2</div><div class="bal">💵 <span id="bal">500</span> <span class="rub">₽</span></div></div>
+<div class="nav">
+  <button class="nbtn active" id="n-cases" onclick="tab('cases')">📦 Кейсы</button>
+  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Инвентарь (<span id="icnt">0</span>)</button>
+  <button class="nbtn" id="n-upg" onclick="tab('upg')">⚡ Апгрейд</button>
+</div>
 <div class="page active" id="p-cases">
   <div class="rwrap"><div class="ptr"></div><div class="track" id="track"></div></div>
   <button class="bopen" id="obtn" onclick="spin()">Открыть</button>
@@ -56,7 +61,7 @@ body{background:#0d0f15;color:#fff;height:100vh;display:flex;flex-direction:colu
 </div>
 <div class="page" id="p-inv">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <span style="font-size:13px;font-weight:800">🎒 МОИ СКИНЫ (<span id="icnt">0</span>)</span>
+    <span style="font-size:13px;font-weight:800">🎒 МОИ СКИНЫ</span>
     <button class="bsell" style="padding:6px 10px" onclick="sellAll()">Продать всё</button>
   </div>
   <div class="grid2" id="inv"></div>
@@ -73,45 +78,46 @@ body{background:#0d0f15;color:#fff;height:100vh;display:flex;flex-direction:colu
   <div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px">ЖЕЛАЕМЫЙ СКИН (ЦЕЛЬ):</div>
   <div class="grid2" id="u-targets"></div>
 </div>
-<div class="nav">
-  <button class="nbtn active" id="n-cases" onclick="tab('cases')">📦 Кейсы</button>
-  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Инвентарь</button>
-  <button class="nbtn" id="n-upg" onclick="tab('upg')">⚡ Апгрейд</button>
-</div>
-<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><div id="wimg"></div><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
+<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
 <script>
 const col={blue:'#4b69ff',purple:'#8847ff',pink:'#d32ce6',red:'#eb4b4b',gold:'#ffd700'};
-function pic(t,r){
-  const c=col[r];
-  if(t==='p')return `<svg viewBox="0 0 100 60"><path d="M22 22h54v10H45l-4 18H28l5-18H22z" fill="${c}"/><rect x="52" y="20" width="22" height="5" fill="#fff" opacity=".4"/></svg>`;
-  if(t==='r')return `<svg viewBox="0 0 120 60"><path d="M10 38l16-12h56l26 3v5H75l-5 12H58l3-12H36l-12 12H10z" fill="${c}"/><rect x="35" y="23" width="38" height="4" fill="#fff" opacity=".45"/></svg>`;
-  if(t==='s')return `<svg viewBox="0 0 130 60"><path d="M8 38l18-12h62l34 2v4H82l-4 12H66l2-12H36l-12 12H8z" fill="${c}"/><rect x="44" y="17" width="26" height="6" rx="2" fill="#e2e8f0"/></svg>`;
-  return `<svg viewBox="0 0 110 60"><path d="M18 36c14-14 38-18 68-14-10 12-28 18-50 18l-10 8-8-12z" fill="${c}"/><circle cx="24" cy="38" r="3" fill="#0d0f15"/></svg>`;
-}
+const fb=(r)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 120 60"><path d="M10 38l16-12h56l26 3v5H75l-5 12H58l3-12H36l-12 12H10z" fill="${col[r]}"/></svg>`);
+
 const S=[
-{n:'P250 | Песчаная буря',p:25,r:'blue',t:'p'},
-{n:'Glock-18 | Жернов',p:45,r:'blue',t:'p'},
-{n:'SSG 08 | Бездна',p:90,r:'blue',t:'s'},
-{n:'AK-47 | Элитное',p:160,r:'purple',t:'r'},
-{n:'AK-47 | Красная линия',p:420,r:'pink',t:'r'},
-{n:'M4A4 | Неонуар',p:750,r:'red',t:'r'},
-{n:'AWP | Азимов',p:1650,r:'red',t:'s'},
-{n:'★ Бабочка | Градиент',p:4500,r:'gold',t:'k'},
-{n:'★ Керамбит | Волны',p:7000,r:'gold',t:'k'}
+{n:'P250 | Песчаная буря',k:'P250 | Sand Dune',p:25,r:'blue',i:fb('blue')},
+{n:'Glock-18 | Жернов',k:'Glock-18 | Grinder',p:45,r:'blue',i:fb('blue')},
+{n:'SSG 08 | Бездна',k:'SSG 08 | Abyss',p:90,r:'blue',i:fb('blue')},
+{n:'AK-47 | Элитное',k:'AK-47 | Elite Build',p:160,r:'purple',i:fb('purple')},
+{n:'AK-47 | Красная линия',k:'AK-47 | Redline',p:420,r:'pink',i:fb('pink')},
+{n:'M4A4 | Неонуар',k:'M4A4 | Neo-Noir',p:750,r:'red',i:fb('red')},
+{n:'AWP | Азимов',k:'AWP | Asiimov',p:1650,r:'red',i:fb('red')},
+{n:'AK-47 | Вулкан',k:'AK-47 | Vulcan',p:2200,r:'red',i:fb('red')},
+{n:'★ Бабочка | Градиент',k:'Butterfly Knife | Fade',p:4500,r:'gold',i:fb('gold')},
+{n:'★ Керамбит | Волны',k:'Karambit | Doppler',p:7000,r:'gold',i:fb('gold')}
 ];
+
 const C=[
-{n:'Бомж-кейс',e:'📦',p:50,d:[[0,55],[1,30],[2,11],[3,3.5],[7,.5]]},
-{n:'Стартовый',e:'🧰',p:120,d:[[1,45],[2,30],[3,17],[5,6.5],[7,1.5]]},
-{n:'Калаш-бокс',e:'🔥',p:250,d:[[2,40],[3,35],[4,17],[5,6],[8,2]]},
-{n:'Снайперский',e:'🎯',p:400,d:[[2,38],[4,34],[5,18],[6,8],[8,2]]},
-{n:'Тайное',e:'🧨',p:750,d:[[4,42],[5,28],[6,25],[7,5]]},
-{n:'Мажор',e:'💎',p:1500,d:[[5,45],[6,35],[7,13],[8,7]]},
-{n:'Ножевой',e:'🗡️',p:3000,d:[[6,60],[7,25],[8,15]]},
-{n:'Олигарх',e:'👑',p:5000,d:[[6,40],[7,35],[8,25]]}
+{n:'Бомж-кейс',e:'📦',p:50,d:[[0,55],[1,30],[2,11],[3,3.5],[8,.5]]},
+{n:'Стартовый',e:'🧰',p:120,d:[[1,45],[2,30],[3,17],[5,6.5],[8,1.5]]},
+{n:'Калаш-бокс',e:'🔥',p:250,d:[[2,40],[3,35],[4,17],[7,6],[9,2]]},
+{n:'Снайперский',e:'🎯',p:400,d:[[2,38],[4,34],[5,18],[6,8],[9,2]]},
+{n:'Тайное',e:'🧨',p:750,d:[[4,42],[5,28],[6,17],[7,10],[8,3]]},
+{n:'Мажор',e:'💎',p:1500,d:[[5,45],[6,32],[7,16],[8,7]]},
+{n:'Ножевой',e:'🗡️',p:3000,d:[[6,45],[7,30],[8,15],[9,10]]},
+{n:'Олигарх',e:'👑',p:5000,d:[[7,40],[8,35],[9,25]]}
 ];
-let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd3_d')||0);
-let bal=localStorage.getItem('sd3_b')!==null&&!isNaN(+localStorage.getItem('sd3_b'))?+localStorage.getItem('sd3_b'):500;
-let inv=JSON.parse(localStorage.getItem('sd3_i')||'[]');
+
+let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd4_d')||0);
+let bal=localStorage.getItem('sd4_b')!==null&&!isNaN(+localStorage.getItem('sd4_b'))?+localStorage.getItem('sd4_b'):500;
+let inv=JSON.parse(localStorage.getItem('sd4_i')||'[]');
+
+fetch('https://github.io').then(r=>r.json()).then(data=>{
+  S.forEach(s=>{
+    const f=data.find(x=>x.name&&x.name.includes(s.k));
+    if(f&&f.image){s.i=f.image;inv.forEach(it=>{if(it.n===s.n)it.i=f.image});}
+  });
+  rt();ri();renderUpg();
+}).catch(()=>{});
 
 function tab(t){
   document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
@@ -126,44 +132,44 @@ function rc(){
   const b=document.getElementById('obtn');b.innerText=`Открыть «${C[cur].n}» (${C[cur].p} ₽)`;b.disabled=sp||bal<C[cur].p;
 }
 function save(){
-  localStorage.setItem('sd3_b',bal);localStorage.setItem('sd3_i',JSON.stringify(inv));
+  localStorage.setItem('sd4_b',bal);localStorage.setItem('sd4_i',JSON.stringify(inv));
   document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;
   rc();ri();ud();renderUpg();
 }
 function rnd(){let r=Math.random()*100,s=0;for(let x of C[cur].d){s+=x[1];if(r<=s)return S[x[0]]}return S[C[cur].d[0][0]]}
-function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.r}">${pic(it.t,it.r)}<div class="item-name">${it.n}</div></div>`}t.innerHTML=h}
+function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.r}"><img src="${it.i}"><div class="item-name">${it.n}</div></div>`}t.innerHTML=h}
 function spin(){
   const p=C[cur].p;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);
-  const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*102)-(ww/2)+51+(Math.random()*36-18);
+  const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*104)-(ww/2)+52+(Math.random()*36-18);
   setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);
-  setTimeout(()=>{inv.unshift(w);sp=false;save();smod(w,'ВЫПАЛО!')},4150);
+  setTimeout(()=>{inv.unshift({...w});sp=false;save();smod(w,'ВЫПАЛО!')},4150);
 }
-function smod(it,title){document.getElementById('wtitle').innerText=title;document.getElementById('wimg').innerHTML=pic(it.t,it.r);document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} ₽`;document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wmod').classList.add('show')}
+function smod(it,title){document.getElementById('wtitle').innerText=title;document.getElementById('wimg').src=it.i;document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} ₽`;document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wmod').classList.add('show')}
 function cmod(){document.getElementById('wmod').classList.remove('show')}
 function sell(i){bal+=inv[i].p;inv.splice(i,1);if(uFrom===i)uFrom=null;save()}
 function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.p,0);inv=[];uFrom=null;save()}}
 function toUpg(i){uFrom=i;uTo=null;tab('upg')}
 function tap(){bal+=5;save()}
-function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd3_d',ld);bal+=300;save()}}
+function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd4_d',ld);bal+=300;save()}}
 function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 ₽';b.disabled=false}}
 function ri(){
-  document.getElementById('inv').innerHTML=inv.length?inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}">${pic(it.t,it.r)}<div class="iname">${it.n}</div><div class="iacts"><button class="bsell" onclick="sell(${i})">+${it.p} ₽</button><button class="bupg" onclick="toUpg(${i})">⚡ Ап</button></div></div>`).join(''):'<div style="color:#94a3b8;font-size:12px;grid-column:1/3;text-align:center;padding:30px">Инвентарь пуст — открой кейс!</div>';
+  document.getElementById('inv').innerHTML=inv.length?inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><div class="iacts"><button class="bsell" onclick="sell(${i})">+${it.p} ₽</button><button class="bupg" onclick="toUpg(${i})">⚡ Ап</button></div></div>`).join(''):'<div style="color:#94a3b8;font-size:12px;grid-column:1/3;text-align:center;padding:30px">Инвентарь пуст — открой кейс!</div>';
 }
 function renderUpg(){
   const f=uFrom!==null&&inv[uFrom]?inv[uFrom]:null,t=uTo!==null?S[uTo]:null;
-  document.getElementById('u-from').innerHTML=f?`${pic(f.t,f.r)}<div class="iname">${f.n}</div><div style="font-size:10px;color:#4ade80">${f.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">1. Выбери свой скин</span>';
-  document.getElementById('u-to').innerHTML=t?`${pic(t.t,t.r)}<div class="iname">${t.n}</div><div style="font-size:10px;color:#c084fc">${t.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">2. Выбери цель</span>';
+  document.getElementById('u-from').innerHTML=f?`<img src="${f.i}"><div class="iname">${f.n}</div><div style="font-size:10px;color:#4ade80">${f.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">1. Выбери свой скин</span>';
+  document.getElementById('u-to').innerHTML=t?`<img src="${t.i}"><div class="iname">${t.n}</div><div style="font-size:10px;color:#c084fc">${t.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">2. Выбери цель</span>';
   let ch=0;if(f&&t&&t.p>f.p)ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
   document.getElementById('uchance').innerText=ch+'%';
   document.getElementById('ubtn').disabled=!(ch>0);
-  document.getElementById('u-my').innerHTML=inv.map((it,i)=>`<div class="ccard ${uFrom===i?'active':''}" onclick="uFrom=${i};uTo=null;renderUpg()">${pic(it.t,it.r)}<div class="iname">${it.n}</div><div style="font-size:10px;color:#4ade80">${it.p} ₽</div></div>`).join('');
-  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(!f||it.p>f.p)?`<div class="ccard ${uTo===i?'active':''}" onclick="uTo=${i};renderUpg()">${pic(it.t,it.r)}<div class="iname">${it.n}</div><div style="font-size:10px;color:#c084fc">${it.p} ₽</div></div>`:'').join('');
+  document.getElementById('u-my').innerHTML=inv.map((it,i)=>`<div class="ccard ${uFrom===i?'active':''}" onclick="uFrom=${i};uTo=null;renderUpg()"><img src="${it.i}" style="width:65px;height:46px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#4ade80">${it.p} ₽</div></div>`).join('');
+  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(!f||it.p>f.p)?`<div class="ccard ${uTo===i?'active':''}" onclick="uTo=${i};renderUpg()"><img src="${it.i}" style="width:65px;height:46px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#c084fc">${it.p} ₽</div></div>`:'').join('');
 }
 function doUpgrade(){
   const f=inv[uFrom],t=S[uTo];if(!f||!t)return;
   const ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
   inv.splice(uFrom,1);uFrom=null;
-  if(Math.random()*100<=ch){inv.unshift(t);save();smod(t,'⚡ УСПЕШНЫЙ АПГРЕЙД!')}
+  if(Math.random()*100<=ch){inv.unshift({...t});save();smod(t,'⚡ УСПЕШНЫЙ АПГРЕЙД!')}
   else{save();alert('💥 Не повезло! Скин сгорел.')}
 }
 rc();rt();save();
