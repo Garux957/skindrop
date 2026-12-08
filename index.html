@@ -113,7 +113,22 @@ body{background:radial-gradient(circle at 50% 0%,#1c2230 0%,#0b0d12 75%);color:#
 .cb-stage{grid-template-columns:minmax(0,1fr) 186px minmax(0,1fr)!important}
 .cb-slot{min-width:0!important;overflow:hidden!important}
 .cb-slot div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  
+#p-upg .cb-stage{background:radial-gradient(circle at 50% 25%,#16324f 0%,#081322 65%,#040911 100%)!important;border:1px solid #38bdf8!important;box-shadow:0 0 35px rgba(56,189,248,.28),inset 0 0 25px rgba(186,230,253,.14)!important}
+#p-upg .cb-stage::before{background:radial-gradient(circle,rgba(125,211,252,.22) 0%,transparent 65%)!important}
+#p-upg .cb-wheel{border:6px solid #0c233a!important;box-shadow:0 0 0 2px #7dd3fc,0 0 38px rgba(56,189,248,.5),inset 0 0 28px #020813!important}
+#p-upg .cb-wheel::after{border:2px dashed rgba(186,230,253,.65)!important}
+#p-upg .cb-win{background:radial-gradient(circle,#0f2942 0%,#050d18 100%)!important;border:2px solid #7dd3fc!important;box-shadow:inset 0 0 18px rgba(56,189,248,.3)!important}
+#p-upg #uchance{background:linear-gradient(180deg,#ffffff 15%,#7dd3fc 60%,#0284c7 100%)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 12px rgba(125,211,252,.65))!important}
+#p-upg .spin-arrow{background:linear-gradient(180deg,#ffffff,#38bdf8)!important;box-shadow:0 0 14px #fff,0 0 24px #38bdf8!important}
+#p-upg .cb-slot{background:linear-gradient(180deg,rgba(56,189,248,.16),rgba(15,23,42,.5))!important;border:1px solid rgba(125,211,252,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
+#p-upg .cb-go{background:linear-gradient(135deg,#0284c7 0%,#38bdf8 50%,#0369a1 100%)!important;box-shadow:0 4px 22px rgba(56,189,248,.55),inset 0 1px 0 rgba(255,255,255,.4)!important;border:1px solid #bae6fd!important}
+#p-upg .mbtn{background:linear-gradient(180deg,#11263d,#091524)!important;border:1px solid #284b70!important;color:#e0f2fe!important}
+#p-upg .cb-col{background:linear-gradient(180deg,#091626,#050c16)!important;border:1px solid #1e3a5f!important;box-shadow:inset 0 1px 0 rgba(186,230,253,.12)!important}
+#p-upg .mini-card{background:linear-gradient(180deg,#10253d,#081424)!important;border:1px solid #1e3f66!important}
+#p-upg .mini-card.active{border-color:#7dd3fc!important;box-shadow:0 0 14px rgba(125,211,252,.5)!important}
+.snow-fl{position:absolute;top:-10px;color:#e0f2fe;font-size:10px;opacity:.75;pointer-events:none;animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translateY(0) rotate(0deg);opacity:.85}100%{transform:translateY(235px) rotate(360deg);opacity:0}}
+
 </style>
   
   </head>
@@ -491,7 +506,22 @@ renderUpg=function(k){
   if(sub&&p>0)sub.innerHTML=`коэф. <b style="color:#fbbf24">x${(100/p).toFixed(2)}</b>`;
 };
 renderUpg();
-  
+(()=>{
+  const st=document.querySelector('#p-upg .cb-stage');
+  if(!st)return;
+  for(let i=0;i<22;i++){
+    const s=document.createElement('div');
+    s.className='snow-fl';s.innerText='❄';
+    s.style.left=Math.random()*96+'%';
+    s.style.fontSize=(7+Math.random()*7)+'px';
+    s.style.animationDuration=(2.8+Math.random()*3.5)+'s';
+    s.style.animationDelay=(-Math.random()*5)+'s';
+    st.appendChild(s);
+  }
+  const rng=document.getElementById('u-pct');
+  if(rng)rng.style.accentColor='#38bdf8';
+})();
+
   </script>
 </body>
 </html>
