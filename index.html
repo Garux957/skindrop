@@ -622,7 +622,18 @@ renderUpg();
   save=function(){_sv();document.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&el.textContent.includes('🪙'))el.textContent=el.textContent.replace(/🪙/g,'₽');});};
   rc();renderUpg();save();
 })();
-
+(()=>{
+  const pics=S.map(x=>x.i).filter(Boolean);
+  const oldPics=typeof _origPics!=='undefined'?_origPics:pics;
+  S.forEach((sk,idx)=>{
+    sk.i=oldPics.length?oldPics[idx%oldPics.length]:fb(sk.r||'covert');
+  });
+  document.querySelectorAll('img').forEach(im=>{
+    if(!im.src||im.naturalWidth===0)im.src=fb('covert');
+  });
+  rc();renderUpg();
+})();
+  
   </script>
 </body>
 </html>
