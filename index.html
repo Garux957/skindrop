@@ -562,6 +562,66 @@ renderUpg();
     _rc();
   };
 })();
+(()=>{
+  const img=idx=>S[idx]?S[idx].i:fb('covert');
+  const REAL_CS2=[
+    {n:'P250 | Песчаная буря',p:15,r:'mil',i:img(0)},
+    {n:'MP9 | Песчаная штриховка',p:22,r:'mil',i:img(1)},
+    {n:'Glock-18 | Жернов',p:45,r:'mil',i:img(2)},
+    {n:'Five-SeveN | Капилляры',p:65,r:'mil',i:img(3)},
+    {n:'P90 | Мрак',p:95,r:'mil',i:img(4)},
+    {n:'Tec-9 | Айзек',p:140,r:'mil',i:img(5)},
+    {n:'FAMAS | Валентность',p:190,r:'mil',i:img(6)},
+    {n:'USP-S | Извилины',p:280,r:'rest',i:img(7)},
+    {n:'SSG 08 | Бездна',p:340,r:'rest',i:img(8)},
+    {n:'MAC-10 | Неоновый гонщик',p:520,r:'rest',i:img(9)},
+    {n:'AK-47 | Элитное снаряжение',p:680,r:'rest',i:img(10)},
+    {n:'Desert Eagle | Директива',p:890,r:'rest',i:img(11)},
+    {n:'M4A4 | Грифон',p:1150,r:'rest',i:img(12)},
+    {n:'M4A1-S | Нитро',p:1450,r:'rest',i:img(13)},
+    {n:'AWP | Африканская сетка',p:1850,r:'rest',i:img(14)},
+    {n:'AK-47 | Красная линия',p:2650,r:'class',i:img(15)},
+    {n:'M4A1-S | Скоростной зверь',p:3400,r:'class',i:img(16)},
+    {n:'USP-S | Убийство подтверждено',p:4800,r:'class',i:img(17)},
+    {n:'M4A4 | Неонуар',p:6200,r:'class',i:img(18)},
+    {n:'Desert Eagle | Поток информации',p:8900,r:'class',i:img(19)},
+    {n:'AWP | Азимов',p:12500,r:'covert',i:img(20)},
+    {n:'AK-47 | Императрица',p:15800,r:'covert',i:img(21)},
+    {n:'AK-47 | Огненный змей',p:24500,r:'covert',i:img(22)},
+    {n:'M4A1-S | Поток информации',p:31000,r:'covert',i:img(23)},
+    {n:'★ Складной нож | Градиент',p:42000,r:'gold',i:img(24)},
+    {n:'★ Штык-нож M9 | Градиент',p:68000,r:'gold',i:img(25)},
+    {n:'★ Коготь | Убийство',p:84000,r:'gold',i:img(26)},
+    {n:'★ Керамбит | Волны',p:115000,r:'gold',i:img(27)},
+    {n:'★ Перчатки | Порок',p:148000,r:'gold',i:img(28)},
+    {n:'★ Нож-бабочка | Волны',p:185000,r:'gold',i:img(29)},
+    {n:'★ Нож-бабочка | Градиент',p:245000,r:'gold',i:img(30)},
+    {n:'AWP | История о драконе',p:340000,r:'gold',i:img(31)},
+    {n:'AWP | Гунгнир',p:460000,r:'gold',i:img(32)},
+    {n:'M4A4 | Вой (Contraband)',p:590000,r:'gold',i:img(33)},
+    {n:'★ Нож-бабочка | Изумруд (FN)',p:850000,r:'gold',i:img(30)}
+  ];
+  S.length=0;REAL_CS2.forEach(x=>S.push(x));
+  C.length=0;
+  for(let i=0;i<100;i++){
+    const name=cNames[i%cNames.length]+(i>=cNames.length?' #'+(Math.floor(i/cNames.length)+1):'');
+    const tier=Math.min(S.length-6,Math.floor((i/100)*(S.length-5)));
+    const d=[[tier,44],[tier+1,27],[tier+2,15],[tier+3,9],[tier+4,4],[tier+5,1]];
+    const ev=d.reduce((a,[idx,ch])=>a+S[idx].p*(ch/100),0);
+    C.push({n:name,p:Math.max(49,Math.round(ev*1.08)),cov:d[4][0],d:d});
+  }
+  rnd=function(idx=cur){
+    let r=Math.random()*100,sum=0;
+    for(const [si,ch] of C[idx].d){sum+=ch;if(r<=sum)return {...S[si]};}
+    return {...S[C[idx].d[0][0]]};
+  };
+  const swapRub=()=>{
+    document.body.innerHTML=document.body.innerHTML.replace(/🪙/g,'₽');
+  };
+  const _sv=save;
+  save=function(){_sv();document.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&el.textContent.includes('🪙'))el.textContent=el.textContent.replace(/🪙/g,'₽');});};
+  rc();renderUpg();save();
+})();
 
   </script>
 </body>
