@@ -5,119 +5,204 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>SkinDrop CS2</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#0d0f15;color:#fff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;background:#161922;padding:10px 14px;border-bottom:1px solid #252a38}
-.bal{font-size:16px;font-weight:800;color:#4ade80;display:flex;align-items:center;gap:6px}
-.rub{background:#16a34a;color:#fff;padding:2px 6px;border-radius:6px;font-size:12px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#13161f;border-bottom:1px solid #252a38;padding:6px;gap:6px}
-.nbtn{background:#1b1f2b;border:none;color:#94a3b8;font-size:12px;font-weight:800;padding:8px 0;border-radius:9px}
-.nbtn.active{background:#16a34a;color:#fff}
-.page{flex:1;overflow-y:auto;padding:12px;display:none;flex-direction:column}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0%,#1a1f35 0%,#0a0c10 70%);color:#fff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(20,24,36,.9);padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-size:16px;font-weight:900;background:linear-gradient(90deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bal{font-size:14px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);padding:4px 10px;border-radius:10px;display:flex;align-items:center;gap:5px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);background:#0f121a;border-bottom:1px solid rgba(255,255,255,.06);padding:6px 8px;gap:5px}
+.nbtn{background:transparent;border:none;color:#64748b;font-size:11px;font-weight:800;padding:8px 2px;border-radius:9px}
+.nbtn.active{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 4px 12px rgba(34,197,94,.3)}
+.page{flex:1;overflow-y:auto;padding:10px;display:none;flex-direction:column}
 .page.active{display:flex}
-.rwrap{position:relative;width:100%;height:115px;background:#161922;border-radius:14px;overflow:hidden;border:2px solid #252a38;margin-bottom:10px;flex-shrink:0}
-.ptr{position:absolute;top:0;left:50%;width:3px;height:100%;background:#4ade80;z-index:10}
+.rwrap{position:relative;width:100%;height:118px;background:#11141d;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);margin-bottom:10px;flex-shrink:0}
+.ptr{position:absolute;top:0;left:50%;width:2px;height:100%;background:#4ade80;box-shadow:0 0 12px #4ade80;z-index:10}
 .track{display:flex;height:100%;align-items:center}
-.item{min-width:98px;height:100px;margin:0 3px;background:#1e222f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;border-bottom:3px solid #4b69ff}
-.item.purple{border-color:#8847ff}.item.pink{border-color:#d32ce6}.item.red{border-color:#eb4b4b}.item.gold{border-color:#ffd700;background:#2b2310}
-.item img{width:76px;height:54px;object-fit:contain;margin-bottom:3px}
-.item-name{font-size:9px;font-weight:600;line-height:1.1}
-.bopen{width:100%;padding:12px;border:none;border-radius:12px;font-size:14px;font-weight:800;background:#16a34a;color:#fff;margin-bottom:8px;flex-shrink:0}
+.item{min-width:98px;height:102px;margin:0 4px;background:linear-gradient(180deg,#1a1f2e,#12151f);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;text-align:center;border-bottom:3px solid #4b69ff}
+.item.purple{border-color:#8847ff;background:linear-gradient(180deg,#1a1f2e,rgba(136,71,255,.2))}
+.item.pink{border-color:#d32ce6;background:linear-gradient(180deg,#1a1f2e,rgba(211,44,230,.22))}
+.item.red{border-color:#eb4b4b;background:linear-gradient(180deg,#1a1f2e,rgba(235,75,75,.25))}
+.item.gold{border-color:#ffd700;background:linear-gradient(180deg,#262012,rgba(255,215,0,.28))}
+.item img{width:74px;height:52px;object-fit:contain;margin-bottom:3px}
+.item-name{font-size:9px;font-weight:700;line-height:1.1}
+.bopen{width:100%;padding:12px;border:none;border-radius:12px;font-size:14px;font-weight:900;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;margin-bottom:8px;flex-shrink:0}
 .bopen:disabled{opacity:.4}
-.erow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;flex-shrink:0}
-.bearn{background:#161922;border:1px solid #282e3e;color:#4ade80;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:800}
-.bearn:disabled{opacity:.4;color:#94a3b8}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;flex-shrink:0}
+.bearn{background:#151924;border:1px solid rgba(255,255,255,.07);color:#fbbf24;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:800}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-bottom:20px}
-.ccard{background:#161922;border:2px solid #252a38;border-radius:12px;padding:10px 6px;text-align:center}
-.ccard.active{border-color:#22c55e;background:#16241c}
-.icard{background:#161922;border:1px solid #252a38;border-bottom:3px solid #4b69ff;border-radius:12px;padding:8px;text-align:center}
-.icard img{width:95px;height:68px;object-fit:contain}
-.iname{font-size:11px;font-weight:700;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iacts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
-.bsell{background:#222736;border:none;color:#4ade80;padding:6px 2px;border-radius:6px;font-size:10px;font-weight:800}
-.bupg{background:#2e2442;border:none;color:#c084fc;padding:6px 2px;border-radius:6px;font-size:10px;font-weight:800}
-.up-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.up-slot{background:#161922;border:2px dashed #2e3446;border-radius:14px;padding:10px;text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.up-slot img{width:90px;height:64px;object-fit:contain}
-.chance-bar{background:#161922;border:1px solid #252a38;border-radius:12px;padding:10px;text-align:center;margin-bottom:10px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ccard{background:linear-gradient(180deg,#171b26,#11141d);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 5px;text-align:center}
+.ccard.active{border:1.5px solid #22c55e;background:linear-gradient(180deg,#162920,#111815)}
+.ccard img{width:82px;height:56px;object-fit:contain;margin-bottom:3px}
+.icard{background:linear-gradient(180deg,#171b26,#12151e);border:1px solid rgba(255,255,255,.06);border-bottom:3px solid #4b69ff;border-radius:12px;padding:8px;text-align:center}
+.icard img{width:88px;height:60px;object-fit:contain}
+.iname{font-size:10px;font-weight:700;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iacts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
+.bsell{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:#fbbf24;padding:6px 2px;border-radius:7px;font-size:10px;font-weight:800}
+.bupg{background:rgba(192,132,252,.15);border:1px solid rgba(192,132,252,.3);color:#c084fc;padding:6px 2px;border-radius:7px;font-size:10px;font-weight:800}
+.cb-head{text-align:center;font-size:11px;font-weight:900;letter-spacing:1px;color:#94a3b8;margin-bottom:8px}
+.cb-stage{display:grid;grid-template-columns:1fr 118px 1fr;gap:6px;align-items:center;margin-bottom:8px;flex-shrink:0}
+.cb-slot{background:linear-gradient(180deg,#161b26,#10131b);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px 5px;height:132px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.cb-slot img{width:76px;height:50px;object-fit:contain;margin:0 auto}
+.cb-wheel{position:relative;width:118px;height:118px;border-radius:50%;border:5px solid #1f2533;background:conic-gradient(#4ade80 0% 0%,#151924 0% 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0,0,0,.7)}
+.cb-win{width:88px;height:88px;border-radius:50%;background:#0e1118;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #283042}
+.spin-ring{position:absolute;inset:-5px;border-radius:50%;pointer-events:none}
+.spin-arrow{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid #fbbf24;filter:drop-shadow(0 0 5px #fbbf24)}
+.cb-go{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px;font-weight:900;background:linear-gradient(180deg,#fbbf24,#d97706);color:#111;box-shadow:0 4px 15px rgba(245,158,11,.35);margin-bottom:8px;flex-shrink:0}
+.cb-go:disabled{opacity:.4;box-shadow:none}
+.cb-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px;flex-shrink:0}
+.mbtn{background:#161b26;border:1px solid rgba(255,255,255,.08);color:#cbd5e1;padding:6px 0;border-radius:7px;font-size:10px;font-weight:800}
+.cb-bal{background:#131722;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:7px 10px;margin-bottom:8px;display:flex;align-items:center;gap:8px;font-size:10px;color:#94a3b8;flex-shrink:0}
+.cb-bal input{flex:1;accent-color:#fbbf24}
+.cb-lists{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:180px}
+.cb-col{background:#11141d;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:6px;overflow-y:auto}
+.modal{position:fixed;inset:0;background:rgba(5,7,11,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .modal.show{display:flex}
-.mbox{background:#161922;border:2px solid #22c55e;border-radius:18px;padding:20px;text-align:center;max-width:280px;width:100%}
-.mbox img{width:155px;height:110px;object-fit:contain;margin:10px 0}
+.mbox{background:linear-gradient(180deg,#181d2b,#10131c);border:2px solid #22c55e;border-radius:22px;padding:22px;text-align:center;max-width:290px;width:100%}
+.mbox img{width:165px;height:115px;object-fit:contain;margin:12px 0}
 </style>
 </head>
 <body>
-<div class="top"><div style="font-weight:800">SkinDrop CS2</div><div class="bal">💵 <span id="bal">500</span> <span class="rub">₽</span></div></div>
+<div class="top"><div class="logo">SKINDROP CS2</div><div class="bal">🪙 <span id="bal">100000</span></div></div>
 <div class="nav">
-  <button class="nbtn active" id="n-cases" onclick="tab('cases')">📦 Кейсы</button>
-  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Инвентарь (<span id="icnt">0</span>)</button>
+  <button class="nbtn active" id="n-spin" onclick="tab('spin')">🎰 Рулетка</button>
+  <button class="nbtn" id="n-cases" onclick="tab('cases')">📦 Кейсы (16)</button>
+  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Скины (<span id="icnt">0</span>)</button>
   <button class="nbtn" id="n-upg" onclick="tab('upg')">⚡ Апгрейд</button>
 </div>
-<div class="page active" id="p-cases">
+
+<div class="page active" id="p-spin">
+  <div id="cur-case-title" style="text-align:center;font-size:13px;font-weight:800;color:#94a3b8;margin-bottom:8px">Бомж-кейс</div>
   <div class="rwrap"><div class="ptr"></div><div class="track" id="track"></div></div>
   <button class="bopen" id="obtn" onclick="spin()">Открыть</button>
-  <div class="erow"><button class="bearn" onclick="tap()">💵 Клик +5 ₽</button><button class="bearn" id="dbtn" onclick="daily()">🎁 +300 ₽</button></div>
+  <div class="erow"><button class="bearn" onclick="tap()">🪙 Клик +5</button><button class="bearn" id="dbtn" onclick="daily()">🎁 +300 🪙</button></div>
+  <div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:6px">ЧТО ВНУТРИ КЕЙСА:</div>
+  <div class="grid2" id="cdrops"></div>
+</div>
+
+<div class="page" id="p-cases">
+  <div style="font-size:12px;font-weight:800;color:#94a3b8;margin-bottom:8px">ВЫБЕРИ КЕЙС (16 ШТУК):</div>
   <div class="grid2" id="cgrid"></div>
 </div>
+
 <div class="page" id="p-inv">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <span style="font-size:13px;font-weight:800">🎒 МОИ СКИНЫ</span>
+    <span style="font-size:13px;font-weight:800">🎒 МОЙ ИНВЕНТАРЬ</span>
     <button class="bsell" style="padding:6px 10px" onclick="sellAll()">Продать всё</button>
   </div>
   <div class="grid2" id="inv"></div>
 </div>
+
 <div class="page" id="p-upg">
-  <div class="up-box">
-    <div class="up-slot" id="u-from"><span style="font-size:11px;color:#94a3b8">1. Выбери свой скин</span></div>
-    <div class="up-slot" id="u-to"><span style="font-size:11px;color:#94a3b8">2. Выбери цель</span></div>
+  <div class="cb-head">МОДЕРНИЗАЦИЯ ОРУЖИЯ 2.0</div>
+  <div class="cb-stage">
+    <div class="cb-slot" id="u-from"><span style="font-size:10px;color:#64748b">Твой скин</span></div>
+    <div class="cb-wheel" id="u-wheel">
+      <div class="cb-win">
+        <div id="uchance" style="font-size:19px;font-weight:900;color:#4ade80">0.00%</div>
+        <div id="ustatus" style="font-size:8px;color:#94a3b8;margin-top:2px">выбери скины</div>
+      </div>
+      <div class="spin-ring" id="u-ring"><div class="spin-arrow"></div></div>
+    </div>
+    <div class="cb-slot" id="u-to"><span style="font-size:10px;color:#64748b">Цель</span></div>
   </div>
-  <div class="chance-bar"><div style="font-size:11px;color:#94a3b8">ШАНС АПГРЕЙДА</div><div id="uchance" style="font-size:24px;font-weight:900;color:#c084fc">0%</div></div>
-  <button class="bopen" id="ubtn" style="background:linear-gradient(90deg,#9333ea,#7e22ce)" onclick="doUpgrade()" disabled>Апгрейд</button>
-  <div style="font-size:11px;font-weight:800;color:#94a3b8;margin:8px 0">ТВОИ СКИНЫ ДЛЯ АПГРЕЙДА:</div>
-  <div class="grid2" id="u-my" style="margin-bottom:10px"></div>
-  <div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px">ЖЕЛАЕМЫЙ СКИН (ЦЕЛЬ):</div>
-  <div class="grid2" id="u-targets"></div>
+  <button class="cb-go" id="ubtn" onclick="doUpgrade()" disabled>⚡ ПРОКАЧАТЬ</button>
+  <div class="cb-bar">
+    <button class="mbtn" onclick="pickM(2)">x2</button>
+    <button class="mbtn" onclick="pickM(5)">x5</button>
+    <button class="mbtn" onclick="pickM(10)">x10</button>
+    <button class="mbtn" onclick="pickP(30)">30%</button>
+    <button class="mbtn" onclick="pickP(50)">50%</button>
+    <button class="mbtn" onclick="pickP(75)">75%</button>
+  </div>
+  <div class="cb-bal">
+    <span>🪙 Доплата:</span>
+    <input type="range" id="u-add" min="0" max="5000" step="10" value="0" oninput="renderUpg()">
+    <span id="u-add-val" style="color:#fbbf24;font-weight:800;min-width:45px;text-align:right">0</span>
+  </div>
+  <div class="cb-lists">
+    <div class="cb-col"><div style="font-size:10px;font-weight:800;color:#94a3b8;margin-bottom:6px;text-align:center">ТВОИ ПРЕДМЕТЫ</div><div id="u-my" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    <div class="cb-col"><div style="font-size:10px;font-weight:800;color:#94a3b8;margin-bottom:6px;text-align:center">ВЫБЕРИ ЦЕЛЬ</div><div id="u-targets" style="display:flex;flex-direction:column;gap:6px"></div></div>
+  </div>
 </div>
-<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
+
+<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#fbbf24;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
 <script>
 const col={blue:'#4b69ff',purple:'#8847ff',pink:'#d32ce6',red:'#eb4b4b',gold:'#ffd700'};
-const fb=(r)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 120 60"><path d="M10 38l16-12h56l26 3v5H75l-5 12H58l3-12H36l-12 12H10z" fill="${col[r]}"/></svg>`);
+const fb=(r)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 120 60"><rect x="20" y="25" width="80" height="12" rx="3" fill="${col[r]}"/></svg>`);
 
 const S=[
-{n:'P250 | Песчаная буря',k:'P250 | Sand Dune',p:25,r:'blue',i:fb('blue')},
-{n:'Glock-18 | Жернов',k:'Glock-18 | Grinder',p:45,r:'blue',i:fb('blue')},
-{n:'SSG 08 | Бездна',k:'SSG 08 | Abyss',p:90,r:'blue',i:fb('blue')},
-{n:'AK-47 | Элитное',k:'AK-47 | Elite Build',p:160,r:'purple',i:fb('purple')},
-{n:'AK-47 | Красная линия',k:'AK-47 | Redline',p:420,r:'pink',i:fb('pink')},
-{n:'M4A4 | Неонуар',k:'M4A4 | Neo-Noir',p:750,r:'red',i:fb('red')},
-{n:'AWP | Азимов',k:'AWP | Asiimov',p:1650,r:'red',i:fb('red')},
-{n:'AK-47 | Вулкан',k:'AK-47 | Vulcan',p:2200,r:'red',i:fb('red')},
-{n:'★ Бабочка | Градиент',k:'Butterfly Knife | Fade',p:4500,r:'gold',i:fb('gold')},
-{n:'★ Керамбит | Волны',k:'Karambit | Doppler',p:7000,r:'gold',i:fb('gold')}
+{n:'P250 | Песчаная буря',k:'P250 | Sand Dune',p:20,r:'blue',i:fb('blue')},
+{n:'MP9 | Песчаная штриховка',k:'MP9 | Sand Dashed',p:25,r:'blue',i:fb('blue')},
+{n:'Glock-18 | Жернов',k:'Glock-18 | Grinder',p:40,r:'blue',i:fb('blue')},
+{n:'Five-SeveN | Капилляры',k:'Five-SeveN | Capillary',p:50,r:'blue',i:fb('blue')},
+{n:'P90 | Мрак',k:'P90 | Grim',p:65,r:'blue',i:fb('blue')},
+{n:'USP-S | Извилины',k:'USP-S | Cortex',p:85,r:'blue',i:fb('blue')},
+{n:'SSG 08 | Бездна',k:'SSG 08 | Abyss',p:100,r:'blue',i:fb('blue')},
+{n:'MAC-10 | Неоновый гонщик',k:'MAC-10 | Neon Rider',p:130,r:'purple',i:fb('purple')},
+{n:'AK-47 | Элитное снаряжение',k:'AK-47 | Elite Build',p:160,r:'purple',i:fb('purple')},
+{n:'M4A4 | Грифон',k:'M4A4 | Griffin',p:190,r:'purple',i:fb('purple')},
+{n:'Desert Eagle | Директива',k:'Desert Eagle | Directive',p:220,r:'purple',i:fb('purple')},
+{n:'M4A1-S | Нитро',k:'M4A1-S | Nitro',p:260,r:'purple',i:fb('purple')},
+{n:'AWP | Ахерон',k:'AWP | Acheron',p:310,r:'purple',i:fb('purple')},
+{n:'AK-47 | Ледяной уголь',k:'AK-47 | Ice Coaled',p:380,r:'pink',i:fb('pink')},
+{n:'Glock-18 | Водяной',k:'Glock-18 | Water Elemental',p:430,r:'pink',i:fb('pink')},
+{n:'AK-47 | Красная линия',k:'AK-47 | Redline',p:500,r:'pink',i:fb('pink')},
+{n:'M4A4 | Безлюдный космос',k:'M4A4 | Desolate Space',p:580,r:'pink',i:fb('pink')},
+{n:'USP-S | Убийство подтверждено',k:'USP-S | Kill Confirmed',p:680,r:'pink',i:fb('pink')},
+{n:'AWP | Красная линия',k:'AWP | Redline',p:790,r:'pink',i:fb('pink')},
+{n:'Desert Eagle | Поток инф.',k:'Desert Eagle | Printstream',p:920,r:'pink',i:fb('pink')},
+{n:'Desert Eagle | Пламя',k:'Desert Eagle | Blaze',p:1100,r:'pink',i:fb('pink')},
+{n:'M4A4 | Неонуар',k:'M4A4 | Neo-Noir',p:1300,r:'red',i:fb('red')},
+{n:'AK-47 | Неоновый гонщик',k:'AK-47 | Neon Rider',p:1550,r:'red',i:fb('red')},
+{n:'AK-47 | Императрица',k:'AK-47 | The Empress',p:1850,r:'red',i:fb('red')},
+{n:'M4A1-S | Поток информации',k:'M4A1-S | Printstream',p:2200,r:'red',i:fb('red')},
+{n:'AWP | Неонуар',k:'AWP | Neo-Noir',p:2500,r:'red',i:fb('red')},
+{n:'AWP | Азимов',k:'AWP | Asiimov',p:2900,r:'red',i:fb('red')},
+{n:'AK-47 | Вулкан',k:'AK-47 | Vulcan',p:3400,r:'red',i:fb('red')},
+{n:'M4A4 | Император',k:'M4A4 | The Emperor',p:3900,r:'red',i:fb('red')},
+{n:'AK-47 | Огненный змей',k:'AK-47 | Fire Serpent',p:4600,r:'red',i:fb('red')},
+{n:'★ Обмотки рук | Кобальт',k:'Hand Wraps | Cobalt Skulls',p:5400,r:'gold',i:fb('gold')},
+{n:'★ Перчатки | Порок',k:'Sport Gloves | Vice',p:6200,r:'gold',i:fb('gold')},
+{n:'★ Перчатки | Пандора',k:'Sport Gloves | Pandora',p:7000,r:'gold',i:fb('gold')},
+{n:'★ Складной нож | Градиент',k:'Flip Knife | Fade',p:7800,r:'gold',i:fb('gold')},
+{n:'★ Коготь | Убийство',k:'Talon Knife | Slaughter',p:8600,r:'gold',i:fb('gold')},
+{n:'★ Нож-бабочка | Градиент',k:'Butterfly Knife | Fade',p:9800,r:'gold',i:fb('gold')},
+{n:'★ Керамбит | Волны',k:'Karambit | Doppler',p:11500,r:'gold',i:fb('gold')},
+{n:'★ Штык-нож M9 | Градиент',k:'M9 Bayonet | Fade',p:13500,r:'gold',i:fb('gold')},
+{n:'★ Нож-бабочка | Волны',k:'Butterfly Knife | Doppler',p:16000,r:'gold',i:fb('gold')},
+{n:'AWP | Гунгнир',k:'AWP | Gungnir',p:21000,r:'gold',i:fb('gold')},
+{n:'AWP | История о драконе',k:'AWP | Dragon Lore',p:28000,r:'gold',i:fb('gold')},
+{n:'M4A4 | Вой',k:'M4A4 | Howl',p:35000,r:'gold',i:fb('gold')}
 ];
 
 const C=[
-{n:'Бомж-кейс',e:'📦',p:50,d:[[0,55],[1,30],[2,11],[3,3.5],[8,.5]]},
-{n:'Стартовый',e:'🧰',p:120,d:[[1,45],[2,30],[3,17],[5,6.5],[8,1.5]]},
-{n:'Калаш-бокс',e:'🔥',p:250,d:[[2,40],[3,35],[4,17],[7,6],[9,2]]},
-{n:'Снайперский',e:'🎯',p:400,d:[[2,38],[4,34],[5,18],[6,8],[9,2]]},
-{n:'Тайное',e:'🧨',p:750,d:[[4,42],[5,28],[6,17],[7,10],[8,3]]},
-{n:'Мажор',e:'💎',p:1500,d:[[5,45],[6,32],[7,16],[8,7]]},
-{n:'Ножевой',e:'🗡️',p:3000,d:[[6,45],[7,30],[8,15],[9,10]]},
-{n:'Олигарх',e:'👑',p:5000,d:[[7,40],[8,35],[9,25]]}
+{n:'Бомж-кейс',p:50,cov:6,d:[[0,45],[1,30],[2,15],[5,7],[8,2.5],[33,.5]]},
+{n:'Пистолетный',p:140,cov:20,d:[[0,30],[2,25],[3,20],[10,12],[14,7],[17,4],[20,2]]},
+{n:'ПП-драйв',p:180,cov:7,d:[[1,40],[4,35],[7,20],[13,4],[33,1]]},
+{n:'Стартовый',p:250,cov:11,d:[[5,35],[6,25],[8,20],[9,12],[11,6],[35,2]]},
+{n:'Калаш-бокс',p:450,cov:23,d:[[8,40],[13,28],[15,18],[22,8],[23,4],[27,1.5],[29,.5]]},
+{n:'Эмка-бокс',p:550,cov:24,d:[[9,38],[11,28],[16,18],[21,9],[24,5],[28,1.8],[41,.2]]},
+{n:'Снайперский',p:750,cov:26,d:[[6,35],[12,28],[18,18],[25,10],[26,7],[39,1],[40,1]]},
+{n:'Розовый',p:1100,cov:19,d:[[13,25],[14,22],[15,18],[17,15],[18,10],[19,6],[20,4]]},
+{n:'Тайное',p:1800,cov:27,d:[[21,24],[22,22],[23,18],[24,14],[26,10],[27,7],[28,4],[29,1]]},
+{n:'Мажор',p:2800,cov:35,d:[[23,25],[24,22],[26,20],[27,15],[28,10],[31,4],[35,4]]},
+{n:'Перчаточный',p:4500,cov:31,d:[[27,35],[28,30],[30,15],[31,12],[32,8]]},
+{n:'Ножевой',p:6500,cov:36,d:[[29,30],[33,20],[34,18],[35,14],[36,10],[37,5],[38,3]]},
+{n:'Гунгнир',p:9500,cov:39,d:[[26,45],[29,30],[37,15],[39,10]]},
+{n:'Дракон Лор',p:13000,cov:40,d:[[26,40],[35,25],[38,20],[40,15]]},
+{n:'Олигарх',p:18000,cov:41,d:[[31,25],[32,20],[36,20],[38,15],[40,10],[41,10]]},
+{n:'Миллиардер',p:26000,cov:38,d:[[37,25],[38,25],[39,20],[40,15],[41,15]]}
 ];
-
-let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd4_d')||0);
-let bal=localStorage.getItem('sd4_b')!==null&&!isNaN(+localStorage.getItem('sd4_b'))?+localStorage.getItem('sd4_b'):500;
-let inv=JSON.parse(localStorage.getItem('sd4_i')||'[]');
+let cur=0,uFrom=null,uTo=null,sp=false,ld=+(localStorage.getItem('sd5_d')||0);
+let bal=localStorage.getItem('sd5_b')!==null&&!isNaN(+localStorage.getItem('sd5_b'))?+localStorage.getItem('sd5_b'):100000;
+let inv=JSON.parse(localStorage.getItem('sd5_i')||'[]');
 
 fetch(['https:/','cdn.jsdelivr.net','gh','ByMykel','CSGO-API@main','public','api','en','skins.json'].join('/')).then(r=>r.json()).then(data=>{
-  
   S.forEach(s=>{
     const f=data.find(x=>x.name&&x.name.includes(s.k));
     if(f&&f.image){s.i=f.image;inv.forEach(it=>{if(it.n===s.n)it.i=f.image});}
   });
-  rt();ri();renderUpg();
+  rt();rc();ri();renderUpg();
 }).catch(()=>{});
 
 function tab(t){
@@ -127,13 +212,16 @@ function tab(t){
   document.getElementById('n-'+t).classList.add('active');
   if(t==='upg')renderUpg();
 }
-function sel(i){if(!sp){cur=i;rc();rt()}}
+function pickCase(i){if(!sp){cur=i;rc();rt();tab('spin')}}
 function rc(){
-  document.getElementById('cgrid').innerHTML=C.map((c,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="sel(${i})"><div style="font-size:24px">${c.e}</div><div style="font-size:11px;font-weight:800">${c.n}</div><div style="font-size:11px;font-weight:800;color:#4ade80">${c.p} ₽</div></div>`).join('');
-  const b=document.getElementById('obtn');b.innerText=`Открыть «${C[cur].n}» (${C[cur].p} ₽)`;b.disabled=sp||bal<C[cur].p;
+  const c=C[cur];
+  document.getElementById('cur-case-title').innerText=`${c.n} • ${c.p} 🪙`;
+  document.getElementById('cgrid').innerHTML=C.map((x,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="pickCase(${i})"><img src="${S[x.cov].i}"><div class="iname">${x.n}</div><div style="font-size:11px;font-weight:800;color:#fbbf24">${x.p} 🪙</div></div>`).join('');
+  document.getElementById('cdrops').innerHTML=c.d.map(x=>{const it=S[x[0]];return `<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><div style="font-size:10px;color:#94a3b8">${it.p} 🪙 • ${x[1]}%</div></div>`}).join('');
+  const b=document.getElementById('obtn');b.innerText=`Открыть «${c.n}» (${c.p} 🪙)`;b.disabled=sp||bal<c.p;
 }
 function save(){
-  localStorage.setItem('sd4_b',bal);localStorage.setItem('sd4_i',JSON.stringify(inv));
+  localStorage.setItem('sd5_b',bal);localStorage.setItem('sd5_i',JSON.stringify(inv));
   document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;
   rc();ri();ud();renderUpg();
 }
@@ -141,37 +229,69 @@ function rnd(){let r=Math.random()*100,s=0;for(let x of C[cur].d){s+=x[1];if(r<=
 function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.r}"><img src="${it.i}"><div class="item-name">${it.n}</div></div>`}t.innerHTML=h}
 function spin(){
   const p=C[cur].p;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);
-  const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*104)-(ww/2)+52+(Math.random()*36-18);
+  const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*106)-(ww/2)+53+(Math.random()*36-18);
   setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);
   setTimeout(()=>{inv.unshift({...w});sp=false;save();smod(w,'ВЫПАЛО!')},4150);
 }
-function smod(it,title){document.getElementById('wtitle').innerText=title;document.getElementById('wimg').src=it.i;document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} ₽`;document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wmod').classList.add('show')}
+function smod(it,title){document.getElementById('wtitle').innerText=title;document.getElementById('wtitle').style.color='#4ade80';document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wimg').src=it.i;document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} 🪙`;document.getElementById('wmod').classList.add('show')}
 function cmod(){document.getElementById('wmod').classList.remove('show')}
 function sell(i){bal+=inv[i].p;inv.splice(i,1);if(uFrom===i)uFrom=null;save()}
 function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.p,0);inv=[];uFrom=null;save()}}
-function toUpg(i){uFrom=i;uTo=null;tab('upg')}
+function toUpg(i){uFrom=i;uTo=null;document.getElementById('u-add').value=0;tab('upg')}
 function tap(){bal+=5;save()}
-function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd4_d',ld);bal+=300;save()}}
-function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 ₽';b.disabled=false}}
+function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd5_d',ld);bal+=300;save()}}
+function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 🪙';b.disabled=false}}
 function ri(){
-  document.getElementById('inv').innerHTML=inv.length?inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><div class="iacts"><button class="bsell" onclick="sell(${i})">+${it.p} ₽</button><button class="bupg" onclick="toUpg(${i})">⚡ Ап</button></div></div>`).join(''):'<div style="color:#94a3b8;font-size:12px;grid-column:1/3;text-align:center;padding:30px">Инвентарь пуст — открой кейс!</div>';
+  document.getElementById('inv').innerHTML=inv.length?inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><div class="iacts"><button class="bsell" onclick="sell(${i})">+${it.p} 🪙</button><button class="bupg" onclick="toUpg(${i})">⚡ Ап</button></div></div>`).join(''):'<div style="color:#94a3b8;font-size:12px;grid-column:1/3;text-align:center;padding:30px">Инвентарь пуст — открой кейс!</div>';
+}
+function getBaseVal(){
+  const f=uFrom!==null&&inv[uFrom]?inv[uFrom]:null;
+  const add=+document.getElementById('u-add').value||0;
+  return (f?f.p:0)+add;
+}
+function pickM(m){
+  const v=getBaseVal();if(!v)return;
+  let best=null,diff=999999;
+  S.forEach((it,i)=>{if(it.p>v&&Math.abs(it.p-v*m)<diff){diff=Math.abs(it.p-v*m);best=i}});
+  if(best!==null){uTo=best;renderUpg()}
+}
+function pickP(pct){
+  const v=getBaseVal();if(!v)return;
+  const want=(v*88)/pct;
+  let best=null,diff=999999;
+  S.forEach((it,i)=>{if(it.p>v&&Math.abs(it.p-want)<diff){diff=Math.abs(it.p-want);best=i}});
+  if(best!==null){uTo=best;renderUpg()}
 }
 function renderUpg(){
+  const sl=document.getElementById('u-add');sl.max=Math.min(bal,25000);
+  const add=+sl.value||0;document.getElementById('u-add-val').innerText=add;
   const f=uFrom!==null&&inv[uFrom]?inv[uFrom]:null,t=uTo!==null?S[uTo]:null;
-  document.getElementById('u-from').innerHTML=f?`<img src="${f.i}"><div class="iname">${f.n}</div><div style="font-size:10px;color:#4ade80">${f.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">1. Выбери свой скин</span>';
-  document.getElementById('u-to').innerHTML=t?`<img src="${t.i}"><div class="iname">${t.n}</div><div style="font-size:10px;color:#c084fc">${t.p} ₽</div>`:'<span style="font-size:11px;color:#94a3b8">2. Выбери цель</span>';
-  let ch=0;if(f&&t&&t.p>f.p)ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
-  document.getElementById('uchance').innerText=ch+'%';
-  document.getElementById('ubtn').disabled=!(ch>0);
-  document.getElementById('u-my').innerHTML=inv.map((it,i)=>`<div class="ccard ${uFrom===i?'active':''}" onclick="uFrom=${i};uTo=null;renderUpg()"><img src="${it.i}" style="width:65px;height:46px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#4ade80">${it.p} ₽</div></div>`).join('');
-  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(!f||it.p>f.p)?`<div class="ccard ${uTo===i?'active':''}" onclick="uTo=${i};renderUpg()"><img src="${it.i}" style="width:65px;height:46px;object-fit:contain"><div class="iname">${it.n}</div><div style="font-size:10px;color:#c084fc">${it.p} ₽</div></div>`:'').join('');
+  const v=getBaseVal();
+  document.getElementById('u-from').innerHTML=f?`<div style="font-size:9px;color:#94a3b8">Ваш предмет</div><img src="${f.i}"><div class="iname">${f.n}</div><div style="font-size:10px;color:#fbbf24">${f.p} 🪙</div>`:(add>0?`<div style="font-size:10px;color:#94a3b8">Апгрейд балансом</div><div style="font-size:15px;font-weight:900;color:#fbbf24">${add} 🪙</div>`:'<span style="font-size:10px;color:#64748b">Выбери скин или доплату</span>');
+  document.getElementById('u-to').innerHTML=t?`<div style="font-size:9px;color:#94a3b8">Цель</div><img src="${t.i}"><div class="iname">${t.n}</div><div style="font-size:10px;color:#4ade80">${t.p} 🪙</div>`:'<span style="font-size:10px;color:#64748b">Выбери цель</span>';
+  let ch=0;if(v>0&&t&&t.p>v)ch=Math.min(80,Math.max(5,+((v/t.p)*88).toFixed(2)));
+  document.getElementById('uchance').innerText=ch.toFixed(2)+'%';
+  document.getElementById('ustatus').innerText=ch>=50?'отличный шанс':ch>=25?'неплохой шанс':ch>0?'большой риск':'выбери скины';
+  document.getElementById('u-wheel').style.background=`conic-gradient(#4ade80 0% ${ch}%, #151924 ${ch}% 100%)`;
+  document.getElementById('ubtn').disabled=!(ch>0)||sp||add>bal;
+  document.getElementById('u-my').innerHTML=inv.map((it,i)=>`<div class="ccard ${uFrom===i?'active':''}" onclick="if(!sp){uFrom=(uFrom===i?null:${i});renderUpg()}"><img src="${it.i}" style="width:58px;height:40px"><div class="iname">${it.n}</div><div style="font-size:9px;color:#fbbf24">${it.p} 🪙</div></div>`).join('');
+  document.getElementById('u-targets').innerHTML=S.map((it,i)=>(it.p>v)?`<div class="ccard ${uTo===i?'active':''}" onclick="if(!sp){uTo=${i};renderUpg()}"><img src="${it.i}" style="width:58px;height:40px"><div class="iname">${it.n}</div><div style="font-size:9px;color:#4ade80">${it.p} 🪙</div></div>`:'').join('');
 }
 function doUpgrade(){
-  const f=inv[uFrom],t=S[uTo];if(!f||!t)return;
-  const ch=Math.min(80,Math.max(5,Math.round((f.p/t.p)*88)));
-  inv.splice(uFrom,1);uFrom=null;
-  if(Math.random()*100<=ch){inv.unshift({...t});save();smod(t,'⚡ УСПЕШНЫЙ АПГРЕЙД!')}
-  else{save();alert('💥 Не повезло! Скин сгорел.')}
+  const f=uFrom!==null?inv[uFrom]:null,t=uTo!==null?S[uTo]:null,add=+document.getElementById('u-add').value||0;
+  const v=(f?f.p:0)+add;if(!t||v<=0||t.p<=v||sp||add>bal)return;
+  sp=true;bal-=add;save();
+  const ch=Math.min(80,Math.max(5,+((v/t.p)*88).toFixed(2)));
+  const roll=Math.random()*100,win=roll<=ch,deg=(roll/100)*360;
+  const ring=document.getElementById('u-ring');
+  ring.style.transition='none';ring.style.transform='rotate(0deg)';
+  setTimeout(()=>{ring.style.transition='transform 3.5s cubic-bezier(.12,.85,.2,1)';ring.style.transform=`rotate(${1800+deg}deg)`},40);
+  setTimeout(()=>{
+    if(f)inv.splice(uFrom,1);
+    uFrom=null;document.getElementById('u-add').value=0;sp=false;
+    if(win){inv.unshift({...t});save();smod(t,'⚡ УСПЕШНАЯ МОДЕРНИЗАЦИЯ!')}
+    else{save();smod(t,'💥 НЕ ПОВЕЗЛО...');document.getElementById('mbox').style.borderColor='#ef4444';document.getElementById('wtitle').style.color='#ef4444';}
+  },3600);
 }
 rc();rt();save();
 </script>
