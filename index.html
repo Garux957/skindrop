@@ -97,3 +97,44 @@ rc();rt();save();
 </script>
 </body>
 </html>
+<body>
+<div class="top"><div style="font-weight:800">SkinDrop CS2</div><div class="bal">💵 <span id="bal">500</span> <span class="rub">₽</span></div></div>
+
+<div class="page active" id="p-cases">
+  <div class="rwrap"><div class="ptr"></div><div class="track" id="track"></div></div>
+  <button class="bopen" id="obtn" onclick="spin()">Открыть</button>
+  <div class="erow"><button class="bearn" onclick="tap()">💵 Клик +5 ₽</button><button class="bearn" id="dbtn" onclick="daily()">🎁 +300 ₽</button></div>
+  <div class="grid2" id="cgrid"></div>
+</div>
+
+<div class="page" id="p-inv">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span style="font-size:13px;font-weight:800">🎒 МОИ СКИНЫ (<span id="icnt">0</span>)</span>
+    <button class="bsell" style="padding:6px 10px" onclick="sellAll()">Продать всё</button>
+  </div>
+  <div class="grid2" id="inv"></div>
+</div>
+
+<div class="page" id="p-upg">
+  <div class="up-box">
+    <div class="up-slot" id="u-from"><span style="font-size:11px;color:#94a3b8">1. Выбери свой скин ниже</span></div>
+    <div class="up-slot" id="u-to"><span style="font-size:11px;color:#94a3b8">2. Выбери цель</span></div>
+  </div>
+  <div class="chance-bar">
+    <div style="font-size:11px;color:#94a3b8">ШАНС АПГРЕЙДА</div>
+    <div id="uchance" style="font-size:24px;font-weight:900;color:#c084fc">0%</div>
+  </div>
+  <button class="bopen" id="ubtn" style="background:linear-gradient(90deg,#9333ea,#7e22ce)" onclick="doUpgrade()" disabled>Апгрейд</button>
+  <div style="font-size:11px;font-weight:800;color:#94a3b8;margin:8px 0">ТВОИ СКИНЫ ДЛЯ АПГРЕЙДА:</div>
+  <div class="grid2" id="u-my" style="margin-bottom:10px"></div>
+  <div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px">ЖЕЛАЕМЫЙ СКИН (ЦЕЛЬ):</div>
+  <div class="grid2" id="u-targets"></div>
+</div>
+
+<div class="nav">
+  <button class="nbtn active" id="n-cases" onclick="tab('cases')">📦 Кейсы</button>
+  <button class="nbtn" id="n-inv" onclick="tab('inv')">🎒 Инвентарь</button>
+  <button class="nbtn" id="n-upg" onclick="tab('upg')">⚡ Апгрейд</button>
+</div>
+
+<div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div id="wtitle" style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
