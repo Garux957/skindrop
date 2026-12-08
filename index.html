@@ -52,10 +52,12 @@
   <div class="inventory" id="inventory"></div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-    if (tg.initDataUnsafe?.user?.first_name) {
-      document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+        document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+      }
     }
 
     const items = [
@@ -119,7 +121,7 @@
       }, 50);
 
       setTimeout(() => {
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         inv.unshift(winItem);
         isSpinning = false;
         document.getElementById('openBtn').disabled = false;
