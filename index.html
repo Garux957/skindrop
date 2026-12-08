@@ -1,4 +1,4 @@
-<!DOCYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -54,46 +54,45 @@ body{background:#0d0f15;color:#fff;height:100vh;display:flex;flex-direction:colu
 </div>
 <div class="modal" id="wmod" onclick="cmod()"><div class="mbox" id="mbox"><div style="font-size:12px;color:#4ade80;font-weight:800">ВЫПАЛО!</div><img id="wimg"><div id="wname" style="font-size:15px;font-weight:800;margin-bottom:4px"></div><div id="wprice" style="color:#4ade80;font-weight:800;margin-bottom:12px"></div><button class="bopen" style="margin:0" onclick="cmod()">Забрать</button></div></div>
 <script>
-const B='https://community.cloudflare.steamstatic.com/economy/image/';
+const B=['https://raw.githubusercontent.com','ByMykel','counter-strike-image-tracker','main','static','panorama','images','econ','default_generated',''].join('/');
   
-  
-const S={
-p250:{name:'P250 | Песчаная буря',price:25,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wK3-ENsZ2r2LI-dcwI-aV2F-lK9xL3u1sK8vJ_Bm3U26D5iuyg21vJ03Q'},
-glock:{name:'Glock-18 | Жернов',price:45,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79eJh4-Zh__LLf7un39u5MRjjeyP9tTx2wXsr0I5Y2GicNeXdg83Z1_R-FLsl-7r1sC9uJjAySZ9-n51x9p7gZ0'},
-ssg:{name:'SSG 08 | Бездна',price:90,rarity:'blue',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopamie19f0Ob3Yi5FvISJl46Emcj4OrzZglRd6dd2j6eUoI2ijgLs_ENvZ2HzctWSc1JrYQrY_lK-w-jphcW4vJ_Pz3Y3pGB8suN8F7_y'},
-akE:{name:'AK-47 | Элитное',price:160,rarity:'purple',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_1K8xO_s0cK6v5TMz3Q26D5iuyjJ1Q7y7w'},
-akR:{name:'AK-47 | Красная линия',price:420,rarity:'pink',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08-5hpKFnP7zO6_ummpD78A_3L-Srd6hjVHiqUVtMj32ddOScQ84aAvY-lPrx-rth8S8v5jOzCZ9-n511X_29F8'},
-m4N:{name:'M4A4 | Неонуар',price:750,rarity:'red',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjxszFJTwW09--n5S0m_7zO6_ummpD78A_3rmRoNqm3QHg80Q4amD2JteccQ9sYwyF_VK8xLrs0Zfv6M7ByiZ9-n51Y18yH2o'},
-awpA:{name:'AWP | Азимов',price:1650,rarity:'red',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0n_L1JaLummpD78A_07yQo96s2QXt_EM_Y2D0I9eTc1c2NF_R-1S6xL3m0ZO5v53AyXZ9-n51S72eO4I'},
-bfly:{name:'★ Бабочка | Градиент',price:4500,rarity:'gold',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf0ebcZThQ6tCvq4GGqPX4Mrjahm5Q-sJ0teXI8oThxgfkqRE6Z26nIYORcA45Y1DR_ADrx7y-18K-6M7PnCFr7nF3s3_D30vgV2nJ0l8'},
-kara:{name:'★ Керамбит | Волны',price:7000,rarity:'gold',img:B+'-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf2PLacDBA5ciJlY20k_jkI7fUhFRB4MRij7r--YXygED6qRBsZ2H6d4KQdQ5tY1CE-VS6wr3t18K6vZ_Ay3FjvyN24imPgVXp1n5fO9vY'}
-};
-const cases=[
-{name:'Бомж-кейс',icon:'📦',price:50,items:new Array({...S.p250,chance:55},{...S.glock,chance:30},{...S.ssg,chance:11},{...S.akE,chance:3.5},{...S.bfly,chance:.5})},
-{name:'Стартовый',icon:'🧰',price:120,items:new Array({...S.glock,chance:45},{...S.ssg,chance:30},{...S.akE,chance:17},{...S.m4N,chance:6.5},{...S.bfly,chance:1.5})},
-{name:'Калаш-бокс',icon:'🔥',price:250,items:new Array({...S.ssg,chance:40},{...S.akE,chance:35},{...S.akR,chance:17},{...S.m4N,chance:6},{...S.kara,chance:2})},
-{name:'Снайперский',icon:'🎯',price:400,items:new Array({...S.ssg,chance:38},{...S.akR,chance:34},{...S.m4N,chance:18},{...S.awpA,chance:8},{...S.kara,chance:2})},
-{name:'Тайное',icon:'🧨',price:750,items:new Array({...S.akR,chance:42},{...S.m4N,chance:28},{...S.awpA,chance:25},{...S.bfly,chance:5})},
-{name:'Мажор',icon:'💎',price:1500,items:new Array({...S.m4N,chance:45},{...S.awpA,chance:35},{...S.bfly,chance:13},{...S.kara,chance:7})},
-{name:'Ножевой',icon:'🗡️',price:3000,items:new Array({...S.awpA,chance:60},{...S.bfly,chance:25},{...S.kara,chance:15})},
-{name:'Олигарх',icon:'👑',price:5000,items:new Array({...S.awpA,chance:40},{...S.bfly,chance:35},{...S.kara,chance:25})}
+const S=[
+{n:'P250 | Песчаная буря',p:25,r:'blue',i:B+'weapon_p250_so_sand_light_png.png'},
+{n:'Glock-18 | Жернов',p:45,r:'blue',i:B+'weapon_glock_am_nuclear_pattern1_glock_light_png.png'},
+{n:'SSG 08 | Бездна',p:90,r:'blue',i:B+'weapon_ssg08_aq_leviathan_light_png.png'},
+{n:'AK-47 | Элитное',p:160,r:'purple',i:B+'weapon_ak47_cu_ak47_courage_alt_light_png.png'},
+{n:'AK-47 | Красная линия',p:420,r:'pink',i:B+'weapon_ak47_cu_fireserpent_ak47_bravo_light_png.png'},
+{n:'M4A4 | Неонуар',p:750,r:'red',i:B+'weapon_m4a1_cu_m4a4_neo_noir_light_png.png'},
+{n:'AWP | Азимов',p:1650,r:'red',i:B+'weapon_awp_cu_awp_asimov_light_png.png'},
+{n:'★ Бабочка | Градиент',p:4500,r:'gold',i:B+'weapon_knife_butterfly_aa_fade_light_png.png'},
+{n:'★ Керамбит | Волны',p:7000,r:'gold',i:B+'weapon_knife_karambit_am_emerald_marbleized_light_png.png'}
 ];
-let cur=0,bal=localStorage.getItem('sd_bal')!==null?Number(localStorage.getItem('sd_bal')):500,inv=JSON.parse(localStorage.getItem('sd_inv')||'null')||new Array(),ld=Number(localStorage.getItem('sd_daily')||0),sp=false;
+const C=[
+{n:'Бомж-кейс',e:'📦',p:50,d:[[0,55],[1,30],[2,11],[3,3.5],[7,.5]]},
+{n:'Стартовый',e:'🧰',p:120,d:[[1,45],[2,30],[3,17],[5,6.5],[7,1.5]]},
+{n:'Калаш-бокс',e:'🔥',p:250,d:[[2,40],[3,35],[4,17],[5,6],[8,2]]},
+{n:'Снайперский',e:'🎯',p:400,d:[[2,38],[4,34],[5,18],[6,8],[8,2]]},
+{n:'Тайное',e:'🧨',p:750,d:[[4,42],[5,28],[6,25],[7,5]]},
+{n:'Мажор',e:'💎',p:1500,d:[[5,45],[6,35],[7,13],[8,7]]},
+{n:'Ножевой',e:'🗡️',p:3000,d:[[6,60],[7,25],[8,15]]},
+{n:'Олигарх',e:'👑',p:5000,d:[[6,40],[7,35],[8,25]]}
+];
+let cur=0,bal=localStorage.getItem('sd_bal')!==null?+localStorage.getItem('sd_bal'):500,inv=JSON.parse(localStorage.getItem('sd_inv')||'[]'),ld=+(localStorage.getItem('sd_daily')||0),sp=false;
 const col={blue:'#4b69ff',purple:'#8847ff',pink:'#d32ce6',red:'#eb4b4b',gold:'#ffd700'};
 function sel(i){if(!sp){cur=i;rc();rt()}}
-function rc(){document.getElementById('cgrid').innerHTML=cases.map((c,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="sel(${i})"><div style="font-size:24px">${c.icon}</div><div style="font-size:11px;font-weight:800">${c.name}</div><div style="font-size:11px;font-weight:800;color:#4ade80">${c.price} ₽</div></div>`).join('');const b=document.getElementById('obtn');b.innerText=`Открыть «${cases[cur].name}» (${cases[cur].price} ₽)`;b.disabled=sp||bal<cases[cur].price}
+function rc(){document.getElementById('cgrid').innerHTML=C.map((c,i)=>`<div class="ccard ${i===cur?'active':''}" onclick="sel(${i})"><div style="font-size:24px">${c.e}</div><div style="font-size:11px;font-weight:800">${c.n}</div><div style="font-size:11px;font-weight:800;color:#4ade80">${c.p} ₽</div></div>`).join('');const b=document.getElementById('obtn');b.innerText=`Открыть «${C[cur].n}» (${C[cur].p} ₽)`;b.disabled=sp||bal<C[cur].p}
 function save(){localStorage.setItem('sd_bal',bal);localStorage.setItem('sd_inv',JSON.stringify(inv));document.getElementById('bal').innerText=bal;document.getElementById('icnt').innerText=inv.length;rc();ri();ud()}
-function rnd(){const l=cases[cur].items;let r=Math.random()*100,s=0;for(let it of l){s+=it.chance;if(r<=s)return it}return l.at(0)}
-function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.rarity}"><img src="${it.img}"><div class="item-name">${it.name}</div></div>`}t.innerHTML=h}
-function spin(){const p=cases[cur].price;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*102)-(ww/2)+51+(Math.random()*36-18);setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);setTimeout(()=>{inv.unshift(w);sp=false;save();smod(w)},4150)}
-function smod(it){document.getElementById('wimg').src=it.img;document.getElementById('wname').innerText=it.name;document.getElementById('wprice').innerText=`Цена: ${it.price} ₽`;document.getElementById('mbox').style.borderColor=col[it.rarity];document.getElementById('wmod').classList.add('show')}
+function rnd(){let r=Math.random()*100,s=0;for(let x of C[cur].d){s+=x[1];if(r<=s)return S[x[0]]}return S[C[cur].d[0][0]]}
+function rt(w){const t=document.getElementById('track');t.style.transition='none';t.style.transform='translateX(0px)';let h='';for(let i=0;i<45;i++){const it=(i===35&&w)?w:rnd();h+=`<div class="item ${it.r}"><img src="${it.i}"><div class="item-name">${it.n}</div></div>`}t.innerHTML=h}
+function spin(){const p=C[cur].p;if(sp||bal<p)return;sp=true;bal-=p;save();const w=rnd();rt(w);const t=document.getElementById('track'),ww=document.querySelector('.rwrap').offsetWidth,off=(35*102)-(ww/2)+51+(Math.random()*36-18);setTimeout(()=>{t.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';t.style.transform=`translateX(-${off}px)`},50);setTimeout(()=>{inv.unshift(w);sp=false;save();smod(w)},4150)}
+function smod(it){document.getElementById('wimg').src=it.i;document.getElementById('wname').innerText=it.n;document.getElementById('wprice').innerText=`Цена: ${it.p} ₽`;document.getElementById('mbox').style.borderColor=col[it.r];document.getElementById('wmod').classList.add('show')}
 function cmod(){document.getElementById('wmod').classList.remove('show')}
-function sell(i){bal+=inv.at(i).price;inv.splice(i,1);save()}
-function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.price,0);inv=[];save()}}
+function sell(i){bal+=inv[i].p;inv.splice(i,1);save()}
+function sellAll(){if(inv.length){bal+=inv.reduce((s,it)=>s+it.p,0);inv=[];save()}}
 function tap(){bal+=5;save()}
 function daily(){const n=Date.now();if(n-ld>=86400000){ld=n;localStorage.setItem('sd_daily',ld);bal+=300;save()}}
 function ud(){const b=document.getElementById('dbtn'),d=86400000-(Date.now()-ld);if(d>0){b.innerText=`⏳ Ч/з ${Math.ceil(d/3600000)} ч.`;b.disabled=true}else{b.innerText='🎁 +300 ₽';b.disabled=false}}
-function ri(){document.getElementById('inv').innerHTML=inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.rarity]}"><img src="${it.img}"><div class="iname">${it.name}</div><button onclick="sell(${i})">+${it.price} ₽</button></div>`).join('')}
+function ri(){document.getElementById('inv').innerHTML=inv.map((it,i)=>`<div class="icard" style="border-color:${col[it.r]}"><img src="${it.i}"><div class="iname">${it.n}</div><button onclick="sell(${i})">+${it.p} ₽</button></div>`).join('')}
 rc();rt();save();
 </script>
 </body>
