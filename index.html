@@ -309,19 +309,32 @@ let cur=0,btCur=0,uFrom=null,uTo=null,uAdd=0,sp=false,ld=+(localStorage.getItem(
 let bal=localStorage.getItem('sd7_b')!==null&&!isNaN(+localStorage.getItem('sd7_b'))?+localStorage.getItem('sd7_b'):100000;
 let inv=JSON.parse(localStorage.getItem('sd7_i')||'[]');
 
-fetch(['https:/','cdn.jsdelivr.net','gh','ByMykel','CSGO-API@main','public','api','en','skins.json'].join('/')).then(r=>r.json()).then(data=>{
-  S.forEach(s=>{
-    const f=data.find(x=>x.name&&x.name.includes(s.k));
-    if(f&&f.image){s.i=f.image;inv.forEach(it=>{if(it.n===s.n)it.i=f.image});}
+githubusercontent.com','ByMykel','CSGO-API','main','public','api','en','skins.json'].join('/'))
+  
+  .then(r => r.json())
+  .then(data => {
+    S.forEach(s => {
+      const cleanK = s.k.replace('★ ', '').toLowerCase();
+      const f = data.find(x => x.name && x.name.toLowerCase().includes(cleanK));
+      if (f && f.image) {
+        s.i = f.image;
+        inv.forEach(it => { if (it.n === s.n) it.i = f.image; });
+      }
+    });
+    rt(); rc(); ri(); renderUpg(); initLive();
   });
-  rt();rc();ri();renderUpg();initLive();
-}).catch(()=>{});
 
-fetch(['https:/','cdn.jsdelivr.net','gh','ByMykel','CSGO-API@main','public','api','en','crates.json'].join('/')).then(r=>r.json()).then(crates=>{
-  const boxes=crates.filter(x=>x.image&&x.name&&x.name.includes('Case'));
-  if(boxes.length)C.forEach((c,i)=>{c.boxImg=boxes[i%boxes.length].image;});
-  rc();
-}).catch(()=>{});
+githubusercontent.com','ByMykel','CSGO-API','main','public','api','en','crates.json'].join('/'))
+  
+  .then(r => r.json())
+  .then(crates => {
+    const boxes = crates.filter(x => x.image && x.name && x.name.includes('Case'));
+    if (boxes.length) C.forEach((c, i) => { c.boxImg = boxes[i % boxes.length].image; });
+    rc();
+  });
+
+
+
 
 const bots=['S1mple_Bot','ZywOo_CS','Donk_2026','M0NESY','NiKo_Pro','B1t_UA'];
 function addLive(){
