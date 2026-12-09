@@ -615,17 +615,13 @@ renderUpg();
     for(const [si,ch] of C[idx].d){sum+=ch;if(r<=sum)return {...S[si]};}
     return {...S[C[idx].d[0][0]]};
   };
-  const swapRub=()=>{
-    document.body.innerHTML=document.body.innerHTML.replace(/🪙/g,'₽');
-  };
-  const _sv=save;
-  save=function(){_sv();document.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&el.textContent.includes('🪙'))el.textContent=el.textContent.replace(/🪙/g,'₽');});};
-  rc();renderUpg();save();
+  const _sv = save;
+save = function() {
+  _sv();
+  rc();
+  renderUpg();
+};
 })();
-
-  </script>
+</script>
 </body>
 </html>
-
-
-
