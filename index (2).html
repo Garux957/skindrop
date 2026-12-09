@@ -614,13 +614,15 @@ renderUpg();
     let r=Math.random()*100,sum=0;
     for(const [si,ch] of C[idx].d){sum+=ch;if(r<=sum)return {...S[si]};}
     return {...S[C[idx].d[0][0]]};
+  };  const _sv = save;
+  save = function() {
+    _sv();
+    rc();
+    renderUpg();
   };
-  const _sv = save;
-save = function() {
-  _sv();
+  S.forEach(s => { if(!s.i) s.i = fb(s.r); });
   rc();
-  renderUpg();
-};
+  ri();
 })();
 </script>
 </body>
