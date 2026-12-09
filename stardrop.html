@@ -293,3 +293,96 @@ function playBattle() {
   const b = ALL_ITEMS[pool[Math.floor(Math.random() * pool.length)]];
   document.getElementById("bYou").innerText = y.emoji;
   document.getElementById("bYouVal").innerText = `${y.name} (${y.price} ⭐)`;
+  if (y.price >= b.price) {
+    inventory.push({ ...y, uid: Date.now() }, { ...b, uid: Date.now() + 1 });
+    alert("🏆 Победа! Вы забрали оба приза в инвентарь!");
+  } else {
+    alert("😔 Бот выиграл этот раунд.");
+  }
+  updateUI();
+}
+
+function renderInv() {
+  const grid = document.getElementById("invGrid");
+  grid.innerHTML = inventory.length ? "" : "<p style='color:#64748b; font-size:13px; grid-column:1/-1;'>Инвентарь пуст</p>";
+  inventory.forEach(it => {
+    const sp = Math.floor(it.price * 0.8);
+    grid.innerHTML += `<div class="inv-c">
+      <div style="font-size:28px;">${it.emoji}</div>
+      <div style="font-size:11px; font-weight:700;">${it.name}</div>
+      <button class="s-btn" onclick="sellItem(${it.uid})">Продать ${sp} ⭐</button>
+    </div>`;
+  });
+}
+function sellItem(uid) {
+  const idx = inventory.findIndex(i => i.uid === uid);
+  if (idx > -1) { balance += Math.floor(inventory[idx].price * 0.8); inventory.splice(idx, 1); updateUI(); }
+}
+function sellAll() {
+  inventory.forEach(i => balance += Math.floor(i.price * 0.8));
+  inventory = []; updateUI();
+}
+
+function renderUpgradeLists() {
+  const my = document.getElementById("upgMyItems");
+  my.innerHTML = "";
+  inventory.forEach(it => {
+    my.innerHTML += `<div class="inv-c ${selSourceUid === it.uid ? 'selected' : ''}" onclick="selectUpgSource(${it.uid})">
+      <div style="font-size:24px;">${it.emoji}</div><small>${it.price} ⭐</small>
+    </div>`;
+  });
+  const tg = document.getElementById("upgTargets");
+  tg.innerHTML = "";
+  ALL_ITEMS.forEach(it => {
+    tg.innerHTML += `<div class="inv-c ${selTargetId === it.id ? 'selected' : ''}" onclick="selectUpgTarget(${it.id})">
+      <div style="font-size:24px;">${it.emoji}</div><small>${it.price} ⭐</small>
+    </div>`;
+  });
+  calcUpgrade();
+}
+function selectUpgSource(uid) { selSourceUid = uid; renderUpgradeLists(); }
+function selectUpgTarget(id) { selTargetId = id; renderUpgradeLists(); }
+function autoPickTarget(mult) {
+  const src = inventory.find(i => i.uid === selSourceUid) || inventory[0];
+  if (!src) return alert("Сначала выбейте предмет из кейса!");
+  selSourceUid = src.uid;
+  const best = ALL_ITEMS.reduce((prev, curr) => Math.abs(curr.price - src.price * mult) < Math.abs(prev.price - src.price * mult) ? curr : prev);
+  selTargetId = best.id;
+  renderUpgradeLists();
+}
+function calcUpgrade() {
+  const src = inventory.find(i => i.u === selSourceUid || i.uid === selSourceUid);
+  const trg = ALL_ITEMS.find(i => i.id === selTargetId);
+  document.getElementById("upgSourceSlot").innerHTML = src ? `<span style="font-size:28px;">${src.emoji}</span><b>${src.name}</b><small>${src.price} ⭐</small>` : `<span style="font-size:26px;">❓</span><small>Ваш приз</small>`;
+  document.getElementById("upgTargetSlot").innerHTML = trg ? `<span style="font-size:28px;">${trg.emoji}</span><b>${trg.name}</b><small>${trg.price} ⭐</small>` : `<span style="font-size:26px;">🎯</span><small>Цель</small>`;
+  if (src && trg && trg.price > src.price) {
+    const chance = Math.min(85, Math.max(5, Number(((src.price / trg.price) * 90).toFixed(2))));
+    document.getElementById("upgChance").innerText = chance + "%";
+    document.getElementById("upgMult").innerText = "коэф x" + (trg.price / src.price).toFixed(2);
+    document.getElementById("upgCircle").style.setProperty("--deg", (chance * 3.6) + "deg");
+  } else {
+    document.getElementById("upgChance").innerText = "0%";
+    document.getElementById("upgMult").innerText = "выберите дороже";
+    document.getElementById("upgCircle").style.setProperty("--deg", "0deg");
+  }
+}
+function runUpgrade() {
+  const srcIdx = inventory.findIndex(i => i.uid === selSourceUid);
+  const trg = ALL_ITEMS.find(i => i.id === selTargetId);
+  if (srcIdx === -1 || !trg || trg.price <= inventory[srcIdx].price) return alert("Выберите свой предмет и цель дороже него!");
+  const chance = Math.min(85, Math.max(5, (inventory[srcIdx].price / trg.price) * 90));
+  const roll = Math.random() * 100;
+  inventory.splice(srcIdx, 1); selSourceUid = null;
+  if (roll <= chance) {
+    inventory.push({ ...trg, uid: Date.now() });
+    pushLive(trg, "Вы (Апгрейд)");
+    alert(`🔥 УСПЕХ! Получен ${trg.emoji} ${trg.name}!`);
+  } else {
+    alert(`💥 НЕУДАЧА!`);
+  }
+  updateUI();
+}
+updateUI();
+</script>
+</body>
+</html>
