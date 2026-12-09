@@ -244,7 +244,7 @@ class PingHandler(BaseHTTPRequestHandler):
         self.wfile.write(b"OK")
 
 def run_web():
-    HTTPServer(("0.0.0.0", 80), PingHandler).serve_forever()
+    HTTPServer(("0.0.0.0", 8080), PingHandler).serve_forever()
 
 def main():
     init_db()
