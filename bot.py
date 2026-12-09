@@ -234,3 +234,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+class PingHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"OK")
+
+def run_web():
+    HTTPServer(("0.0.0.0", 80), PingHandler).serve_forever()
+
+def main():
+    init_db()
+    token = os.getenv("BOT_TOKEN")
+    if not token:
+        raise RuntimeError("Не задан BOT_TOKEN")
+    threading.Thread(target=run_web, daemon=True).start()
+    app = Application.builder().token(token).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("paysupport", paysupport))
+    app.add_handler(CallbackQueryHandler(handle_callbacks))
+    app.add_handler(PreCheckoutQueryHandler(precheckout_callback))
+    app.add_handler(MessageHandler(filters.SUCCESSFUL_PAYMENT, successful_payment_callback))
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
