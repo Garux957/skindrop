@@ -1,73 +1,58 @@
-os
+import os
 import random
+import sqlite3
 import logging
-
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update, LabeledPrice, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import (
     Application,
     CommandHandler,
     CallbackQueryHandler,
+    PreCheckoutQueryHandler,
+    MessageHandler,
+    filters,
     ContextTypes,
 )
 
 logging.basicConfig(level=logging.INFO)
+ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 
-# Тестовые виртуальные награды — без денежной ценности
-PRIZES = ["🎁 Подарок", "⭐ Звезда", "💎 Кристалл", "🧸 Игрушка"]
-
-
-def main_menu():
-    keyboard = [
-        [InlineKeyboardButton("📦 Открыть бесплатный кейс", callback_data="open_case")],
-        [InlineKeyboardButton("🎒 Мои подарки", callback_data="my_prizes")],
-    ]
-    return InlineKeyboardMarkup(keyboard)
-  async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    context.user_data.setdefault("prizes", [])
-    await update.message.reply_text(
-        "Добро пожаловать в SkinDrop!\n"
-        "Здесь можно бесплатно открыть тестовый кейс. "
-        "Награды виртуальные и не имеют денежной ценности.",
-        reply_markup=main_menu(),
-    )
-
-
-async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
-    await query.answer()
-
-    prizes = context.user_data.setdefault("prizes", [])
-
-    if query.data == "open_case":
-        prize = random.choice(PRIZES)
-        prizes.append(prize)
-        await query.edit_message_text(
-            f"В кейсе выпало: {prize}\n\n"
-            "Это тестовая виртуальная награда.",
-            reply_markup=main_menu(),
-        )
-    elif query.data == "my_prizes":
-        if prizes:
-            text = "Твои виртуальные подарки:\n" + "\n".join(
-                f"• {prize}" for prize in prizes
-            )
-        else:
-            text = "Подарков пока нет. Открой бесплатный кейс!"
-        await query.edit_message_text(text, reply_markup=main_menu())
-      def main():
-    token = os.getenv("BOT_TOKEN")
-    if not token:
-        raise RuntimeError("Не задан секрет BOT_TOKEN")
-
-    app = Application.builder().token(token).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CallbackQueryHandler(buttons))
-    app.run_polling()
-
-
-if __name__ == "__main__":    main()
+CASES = {
+    "starter": {
+        "name": "📦 Базовый кейс",
+        "price": 25,
+        "items": [
+            {"name": "🧸 Мишка (15 ⭐)", "value": 15, "weight": 75.0, "gift_id": "5170145012310081615"},
+            {"name": "💝 Сердечко (15 ⭐)", "value": 15, "weight": 15.0, "gift_id": "5170233102089322756"},
+            {"name": "🌹 Роза (25 ⭐)", "value": 25, "weight": 7.0, "gift_id": "5168103777563050263"},
+            {"name": "🎂 Торт (50 ⭐)", "value": 50, "weight": 2.5, "gift_id": "5170144170496491616"},
+            {"name": "🏆 Кубок (100 ⭐)", "value": 100, "weight": 0.5, "gift_id": "5168043875654172773"},
+        ],
+    },
+    "medium": {
+        "name": "🔥 Огненный кейс",
+        "price": 75,
+        "items": [
+            {"name": "🌹 Роза (25 ⭐)", "value": 25, "weight": 60.0, "gift_id": "5168103777563050263"},
+            {"name": "🎂 Торт (50 ⭐)", "value": 50, "weight": 25.0, "gift_id": "5170144170496491616"},
+            {"name": "🏆 Кубок (100 ⭐)", "value": 100, "weight": 10.0, "gift_id": "5168043875654172773"},
+            {"name": "💍 Кольцо (100 ⭐)", "value": 100, "weight": 4.0, "gift_id": "5170690322832818290"},
+            {"name": "💎 Бриллиант (500 ⭐)", "value": 500, "weight": 1.0, "gift_id": "5170521118301225164"},
+        ],
+    },
+    "elite": {
+        "name": "💎 Элитный NFT кейс",
+        "price": 250,
+        "items": [
+            {"name": "🏆 Кубок (100 ⭐)", "value": 100, "weight": 55.0, "gift_id": "5168043875654172773"},
+            {"name": "💍 Кольцо (100 ⭐)", "value": 100, "weight": 25.0, "gift_id": "5170690322832818290"},
+            {"name": "💎 Бриллиант (500 ⭐)", "value": 500, "weight": 15.0, "gift_id": "5170521118301225164"},
+            {"name": "🧢 Редкий NFT Подарок", "value": 1000, "weight": 4.5, "gift_id": None},
+            {"name": "🐸 Легендарный NFT (Pepe/Cap)", "value": 2500, "weight": 0.5, "gift_id": None},
+        ],
+    },
+}
 def init_db():
-    with sqlite3.connect("skindrop.db") as conn:
+    with sqlite3.connect("giftcase.db") as conn:
         conn.execute("CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, balance INTEGER DEFAULT 0)")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS inventory (
@@ -80,35 +65,30 @@ def init_db():
             )
         """)
 
-
 def get_balance(user_id: int) -> int:
-    with sqlite3.connect("skindrop.db") as conn:
+    with sqlite3.connect("giftcase.db") as conn:
         conn.execute("INSERT OR IGNORE INTO users (user_id, balance) VALUES (?, 0)", (user_id,))
         row = conn.execute("SELECT balance FROM users WHERE user_id = ?", (user_id,)).fetchone()
         return row[0] if row else 0
 
-
 def change_balance(user_id: int, delta: int):
-    with sqlite3.connect("skindrop.db") as conn:
+    with sqlite3.connect("giftcase.db") as conn:
         conn.execute("INSERT OR IGNORE INTO users (user_id, balance) VALUES (?, 0)", (user_id,))
         conn.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (delta, user_id))
 
-
 def add_item(user_id: int, item: dict):
-    with sqlite3.connect("skindrop.db") as conn:
+    with sqlite3.connect("giftcase.db") as conn:
         conn.execute(
             "INSERT INTO inventory (user_id, item_name, item_value, gift_id) VALUES (?, ?, ?, ?)",
             (user_id, item["name"], item["value"], item["gift_id"]),
         )
 
-
 def get_inventory(user_id: int):
-    with sqlite3.connect("skindrop.db") as conn:
+    with sqlite3.connect("giftcase.db") as conn:
         return conn.execute(
             "SELECT id, item_name, item_value, gift_id FROM inventory WHERE user_id = ? AND status = 'active'",
             (user_id,),
         ).fetchall()
-
 
 def main_menu(balance: int):
     keyboard = [
@@ -119,18 +99,16 @@ def main_menu(balance: int):
     ]
     return InlineKeyboardMarkup(keyboard)
 
-
 def roll_case(case_key: str) -> dict:
     items = CASES[case_key]["items"]
     weights = [i["weight"] for i in items]
     return random.choices(items, weights=weights, k=1)[0]
 
-
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     bal = get_balance(user_id)
     await update.message.reply_text(
-        "🎰 **Добро пожаловать в SkinDrop!**\n\n"
+        "🎰 **Добро пожаловать в GiftCase!**\n\n"
         "Открывай кейсы за Telegram Stars и выигрывай подарки и NFT!\nВыбери кейс ниже:",
         reply_markup=main_menu(bal),
         parse_mode="Markdown",
@@ -149,7 +127,6 @@ async def show_inventory(query, user_id: int):
         ])
     buttons.append([InlineKeyboardButton("⬅️ Назад", callback_data="back_main")])
     await query.edit_message_text("🎒 **Твой инвентарь:**", reply_markup=InlineKeyboardMarkup(buttons), parse_mode="Markdown")
-
 
 async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
@@ -196,7 +173,7 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     elif data.startswith("sell_"):
         inv_id = int(data.split("_")[1])
-        with sqlite3.connect("skindrop.db") as conn:
+        with sqlite3.connect("giftcase.db") as conn:
             row = conn.execute("SELECT item_value FROM inventory WHERE id = ? AND user_id = ? AND status = 'active'", (inv_id, user_id)).fetchone()
             if row:
                 sp = int(row[0] * 0.8)
@@ -207,7 +184,7 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     elif data.startswith("claim_"):
         inv_id = int(data.split("_")[1])
-        with sqlite3.connect("skindrop.db") as conn:
+        with sqlite3.connect("giftcase.db") as conn:
             row = conn.execute("SELECT item_name, gift_id FROM inventory WHERE id = ? AND user_id = ? AND status = 'active'", (inv_id, user_id)).fetchone()
             if not row:
                 return
@@ -229,10 +206,8 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     await context.bot.send_message(ADMIN_ID, f"🔥 ВЫВОД NFT: @{query.from_user.username} ({user_id}) — {name}")
         await show_inventory(query, user_id)
 
-
 async def precheckout_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.pre_checkout_query.answer(ok=True)
-
 
 async def successful_payment_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
@@ -241,10 +216,8 @@ async def successful_payment_callback(update: Update, context: ContextTypes.DEFA
     add_item(user_id, won)
     await update.message.reply_text(f"✅ Оплачено!\n🎉 Выпало: **{won['name']}**!", reply_markup=main_menu(get_balance(user_id)), parse_mode="Markdown")
 
-
 async def paysupport(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("По вопросам возврата и NFT напишите администратору.")
-
 
 def main():
     init_db()
@@ -258,7 +231,6 @@ def main():
     app.add_handler(PreCheckoutQueryHandler(precheckout_callback))
     app.add_handler(MessageHandler(filters.SUCCESSFUL_PAYMENT, successful_payment_callback))
     app.run_polling()
-
 
 if __name__ == "__main__":
     main()
